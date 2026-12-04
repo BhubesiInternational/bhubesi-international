@@ -1,0 +1,122 @@
+{
+  "type": "object",
+  "name": "Client",
+  "description": "A client entity in the Tshusumetso stage-gate pipeline.",
+  "properties": {
+    "company_name": {
+      "type": "string"
+    },
+    "trading_name": {
+      "type": "string"
+    },
+    "registration_number": {
+      "type": "string"
+    },
+    "registered_address": {
+      "type": "string"
+    },
+    "sector": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "signatory_name": {
+      "type": "string"
+    },
+    "signatory_capacity": {
+      "type": "string"
+    },
+    "signatory_email": {
+      "type": "string"
+    },
+    "signatory_phone": {
+      "type": "string"
+    },
+    "client_user_email": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "onboarding",
+        "verification",
+        "committee",
+        "approved",
+        "declined"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "purple",
+        "green",
+        "red"
+      ]
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "gate": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "updated_date": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assigned_analyst_email": {
+      "type": "string"
+    },
+    "submitted_for_verification_date": {
+      "type": "string"
+    },
+    "self_registered": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "company_name",
+    "stage"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

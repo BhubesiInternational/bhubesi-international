@@ -1,0 +1,216 @@
+{
+  "type": "object",
+  "name": "Onboarding",
+  "description": "The onboarding submission a client completes: profile, ownership, contacts, portfolio, stakeholders, risks and conflicts.",
+  "properties": {
+    "client_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "submitted"
+      ],
+      "enumColors": [
+        "gray",
+        "green"
+      ]
+    },
+    "submitted_date": {
+      "type": "string"
+    },
+    "legal_name": {
+      "type": "string"
+    },
+    "trading_name": {
+      "type": "string"
+    },
+    "registration_number": {
+      "type": "string"
+    },
+    "date_registered": {
+      "type": "string"
+    },
+    "sector": {
+      "type": "string"
+    },
+    "bbbee_level": {
+      "type": "string"
+    },
+    "registered_address": {
+      "type": "string"
+    },
+    "operating_address": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "employees": {
+      "type": "string"
+    },
+    "annual_turnover": {
+      "type": "string"
+    },
+    "company_summary": {
+      "type": "string"
+    },
+    "ownership": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shareholder": {
+            "type": "string"
+          },
+          "registration": {
+            "type": "string"
+          },
+          "percentage": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "client_name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "year": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "stakeholders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "relationship": {
+            "type": "string"
+          },
+          "interest": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "likelihood": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "mitigation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "party": {
+            "type": "string"
+          },
+          "nature": {
+            "type": "string"
+          },
+          "mitigation": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "client_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

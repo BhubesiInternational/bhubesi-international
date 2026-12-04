@@ -1,0 +1,130 @@
+{
+  "type": "object",
+  "name": "CreditSubmission",
+  "description": "A verified client pack released to the credit committee. Documents are purged on release.",
+  "properties": {
+    "client_id": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "company_name": {
+      "type": "string"
+    },
+    "submitted_by_email": {
+      "type": "string"
+    },
+    "submitted_date": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "in_review",
+        "approved",
+        "declined",
+        "referred"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "green",
+        "red",
+        "gray"
+      ]
+    },
+    "documents_count": {
+      "type": "number"
+    },
+    "documents_summary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "gates_snapshot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "gate": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "purge_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "complete"
+      ],
+      "enumColors": [
+        "yellow",
+        "green"
+      ]
+    },
+    "purge_date": {
+      "type": "string"
+    },
+    "purge_summary": {
+      "type": "string"
+    },
+    "decision_notes": {
+      "type": "string"
+    },
+    "decided_by_email": {
+      "type": "string"
+    },
+    "decided_date": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "client_id",
+    "reference",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

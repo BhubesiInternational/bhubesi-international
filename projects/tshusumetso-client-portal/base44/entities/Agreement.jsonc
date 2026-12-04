@@ -1,0 +1,93 @@
+{
+  "type": "object",
+  "name": "Agreement",
+  "description": "Executed mutual NDA and non-circumvention agreement against a client file.",
+  "properties": {
+    "client_id": {
+      "type": "string"
+    },
+    "agreement_type": {
+      "type": "string",
+      "enum": [
+        "mutual_nda",
+        "non_circumvention"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "signed"
+      ],
+      "enumColors": [
+        "gray",
+        "green"
+      ]
+    },
+    "signatory_name": {
+      "type": "string"
+    },
+    "signatory_capacity": {
+      "type": "string"
+    },
+    "signatory_email": {
+      "type": "string"
+    },
+    "signature": {
+      "type": "string"
+    },
+    "signed_date": {
+      "type": "string"
+    },
+    "term_months": {
+      "type": "number"
+    },
+    "confidentiality_years": {
+      "type": "number"
+    },
+    "non_circumvention_months": {
+      "type": "number"
+    },
+    "effective_until": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "client_id",
+    "agreement_type",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "name": "User",
+  "properties": {
+    "portal_role": {
+      "type": "string",
+      "description": "Portal layer for non-admin staff: credit_analyst. Clients leave it empty.",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    }
+  }
+}
