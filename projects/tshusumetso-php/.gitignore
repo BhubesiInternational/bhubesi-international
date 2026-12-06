@@ -1,0 +1,8 @@
+# Secrets and runtime data: never commit.
+tshusumetso_app/config.php
+tshusumetso_app/storage/*/*
+!tshusumetso_app/storage/*/.gitkeep
+!tshusumetso_app/storage/.htaccess
+node_modules/
+package-lock.json
+/dist/

@@ -1,0 +1,50 @@
+# Tshusumetso: Apache / LiteSpeed rules (Afrihost cPanel).
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # One address for the site: https://www.tshusumetso.com
+  # (Before the SSL certificate is active, comment out these four lines.)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} ^(www\.)?tshusumetso\.com$ [NC]
+  RewriteRule ^ https://www.tshusumetso.com%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^tshusumetso\.com$ [NC]
+  RewriteRule ^ https://www.tshusumetso.com%{REQUEST_URI} [L,R=301]
+
+  # Hidden files (.git, .env, …) are never served.
+  RewriteRule (^|/)\.(?!well-known/) - [F]
+
+  # No PHP file except index.php runs directly, even if an old one is still on the server.
+  RewriteCond %{REQUEST_URI} !^/index\.php$
+  RewriteRule \.php$ index.php [L,QSA]
+
+  # Real files (images, CSS, JS, fonts) are served as they are; everything else goes to index.php.
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Browsers may keep images, fonts, CSS and JS for a while (file names carry ?v= when they change).
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
