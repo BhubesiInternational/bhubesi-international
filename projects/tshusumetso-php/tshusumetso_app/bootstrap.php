@@ -9,6 +9,12 @@ if (PHP_VERSION_ID < 80100) {
     exit('Tshusumetso needs PHP 8.1 or later. Choose it in cPanel → MultiPHP Manager.');
 }
 
+$missing = array_filter(['pdo_mysql', 'mbstring', 'sodium', 'fileinfo', 'curl'], fn($ext) => !extension_loaded($ext));
+if ($missing) {
+    http_response_code(500);
+    exit('Tshusumetso needs these PHP extensions: ' . implode(', ', $missing) . '. Switch them on in cPanel → Select PHP Version → Extensions.');
+}
+
 define('APP_ROOT', __DIR__);
 define('STORAGE', APP_ROOT . '/storage');
 

@@ -117,14 +117,16 @@ function rotate_old_input(): void
 }
 
 /** Render a view file from tshusumetso_app/views with the given variables and return the HTML. */
-function view(string $name, array $vars = []): string
+function view(string $__view, array $__vars = []): string
 {
-    $file = APP_ROOT . '/views/' . $name . '.php';
-    if (!is_file($file)) throw new RuntimeException("View not found: {$name}");
-    extract($vars, EXTR_SKIP);
+    // Variable names start with __ so a template variable such as $name is never overwritten.
+    $__file = APP_ROOT . '/views/' . $__view . '.php';
+    if (!is_file($__file)) throw new RuntimeException("View not found: {$__view}");
+    extract($__vars, EXTR_SKIP);
+    unset($__vars);
     ob_start();
     try {
-        include $file;
+        include $__file;
     } catch (Throwable $e) {
         ob_end_clean();
         throw $e;

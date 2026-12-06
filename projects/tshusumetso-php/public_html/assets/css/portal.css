@@ -182,8 +182,8 @@ details.p-card>summary.p-h2{margin:0;list-style-position:inside}
 /* Checkpoints */
 .p-gates{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .p-gate{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
-.p-gate-active{border-left:4px solid var(--info)}
-.p-gate-complete{border-left:4px solid var(--good)}
+.p-gate.p-gate-active{border-left:4px solid var(--info)}
+.p-gate.p-gate-complete{border-left:4px solid var(--good)}
 .p-gate-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .p-gate-num{width:26px;height:26px;border-radius:50%;background:#E8EEF2;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--navy)}
 .p-gate-complete .p-gate-num{background:var(--good);color:#fff}
@@ -240,7 +240,7 @@ details.p-card>summary.p-h2{margin:0;list-style-position:inside}
 .p-codes code{display:block;background:#EAF1F4;border-radius:6px;padding:8px;text-align:center;font-size:15px}
 
 /* Sign-in pages */
-.p-auth{background:radial-gradient(1200px 600px at 50% -10%,#0E2A48 0%,var(--ink) 60%)}
+body.p-auth{background:radial-gradient(1200px 600px at 50% -10%,#0E2A48 0%,var(--ink) 60%)}
 .p-auth-main{width:100%;max-width:440px;margin:0 auto;padding:48px 18px;display:flex;flex-direction:column;align-items:stretch;gap:18px;flex:1}
 .p-brand-lg{color:#fff;justify-content:center;font-size:18px}
 .p-auth-card{padding:28px}

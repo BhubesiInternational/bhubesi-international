@@ -534,10 +534,10 @@ function release_to_committee(array $user, int $clientId): string
             'gates_snapshot' => json_encode($gates),
             'purge_status' => 'complete',
             'purge_at' => now(),
-            'purge_summary' => count($summary) . ' documents deleted from the portal on release',
+            'purge_summary' => count($summary) . (count($summary) === 1 ? ' document' : ' documents') . ' deleted from the portal on release',
         ]);
         db_update('clients', (int) $client['id'], ['stage' => 'committee', 'gates' => json_encode($gates)]);
-        log_activity((int) $client['id'], $user, 'Released the pack to the credit committee', $reference . ' · ' . count($summary) . ' documents purged');
+        log_activity((int) $client['id'], $user, 'Released the pack to the credit committee', $reference . ' · ' . count($summary) . (count($summary) === 1 ? ' document purged' : ' documents purged'));
     });
     return $reference;
 }
