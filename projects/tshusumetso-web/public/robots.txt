@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /portal
+Disallow: /api/
+Disallow: /onboarding/received
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /mfa
+
+Sitemap: https://www.tshusumetso.com/sitemap.xml

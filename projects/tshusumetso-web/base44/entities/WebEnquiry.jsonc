@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "name": "WebEnquiry",
+  "description": "A message sent through the website's contact form. Anyone may submit; only staff (through the portal's server functions) read or handle it.",
+  "properties": {
+    "reference": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "organisation": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "source_page": {
+      "type": "string",
+      "description": "Website path the form was sent from"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "in_progress",
+        "closed"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "gray"
+      ]
+    },
+    "handled_by_email": {
+      "type": "string"
+    },
+    "staff_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "reference",
+    "name",
+    "email",
+    "message",
+    "status"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "type": "object",
+  "name": "OnboardingRequest",
+  "description": "A client onboarding form submitted on the public website, before portal access. Staff review it and invite the client to the portal.",
+  "properties": {
+    "reference": {
+      "type": "string"
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": [
+        "Company",
+        "Trust",
+        "Other entity",
+        "Individual"
+      ]
+    },
+    "legal_name": {
+      "type": "string"
+    },
+    "trading_name": {
+      "type": "string"
+    },
+    "reg_number": {
+      "type": "string"
+    },
+    "vat_number": {
+      "type": "string"
+    },
+    "physical_address": {
+      "type": "string"
+    },
+    "postal_address": {
+      "type": "string"
+    },
+    "contact_person": {
+      "type": "string"
+    },
+    "position": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "mobile": {
+      "type": "string"
+    },
+    "website_url": {
+      "type": "string"
+    },
+    "industry": {
+      "type": "string"
+    },
+    "referred_by": {
+      "type": "string"
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "project_name": {
+      "type": "string"
+    },
+    "sector": {
+      "type": "string"
+    },
+    "sector_other": {
+      "type": "string"
+    },
+    "project_stage": {
+      "type": "string",
+      "enum": [
+        "Idea",
+        "Feasibility",
+        "Pre-financial close",
+        "Operating"
+      ]
+    },
+    "funding_amount": {
+      "type": "string"
+    },
+    "funding_currency": {
+      "type": "string"
+    },
+    "countries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "country_other": {
+      "type": "string"
+    },
+    "funders": {
+      "type": "string"
+    },
+    "timeline": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "docs_ready": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "terms_ack": {
+      "type": "boolean"
+    },
+    "consent": {
+      "type": "boolean"
+    },
+    "signature_name": {
+      "type": "string"
+    },
+    "signed_date": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "reviewing",
+        "invited",
+        "declined"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "green",
+        "gray"
+      ]
+    },
+    "reviewed_by_email": {
+      "type": "string"
+    },
+    "staff_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "reference",
+    "entity_type",
+    "legal_name",
+    "email",
+    "project_name",
+    "status"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
