@@ -38,11 +38,14 @@ function is_production(): bool
 date_default_timezone_set('Africa/Johannesburg');
 mb_internal_encoding('UTF-8');
 ini_set('display_errors', is_production() ? '0' : '1');
+foreach (['logs', 'cache', 'uploads', 'sessions'] as $dir) {
+    if (!is_dir(STORAGE . '/' . $dir)) @mkdir(STORAGE . '/' . $dir, 0750, true);
+}
 ini_set('log_errors', '1');
 ini_set('error_log', STORAGE . '/logs/php-error.log');
 error_reporting(E_ALL);
 
-foreach (['http', 'db', 'security', 'validate', 'mailer', 'company', 'totp', 'feeds', 'site', 'portal_auth', 'portal_model', 'portal_view'] as $lib) {
+foreach (['http', 'db', 'security', 'validate', 'mailer', 'company', 'totp', 'feeds', 'site', 'portal_auth', 'portal_model', 'portal_view', 'portal_pages'] as $lib) {
     require APP_ROOT . "/lib/{$lib}.php";
 }
 
