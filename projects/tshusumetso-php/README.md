@@ -21,16 +21,22 @@ The public website for tshusumetso.com and the client portal, in plain PHP and M
 ## Layout
 
 ```
-public_html/                 web root: index.php (front controller), .htaccess, assets/
+public_html/                 web root: index.php (front controller), .htaccess, assets/ (css, js, fonts, img)
 tshusumetso_app/             private: never inside public_html
-  bootstrap.php              loads config and libraries
+  bootstrap.php              checks PHP extensions, loads config and every file below
   config.sample.php          copy to config.php and fill in
-  lib/                       http, db, security, validate, mailer, totp, feeds, site, portal_*
-  views/site, views/portal   page templates
+  content/                   company details, menus, FAQ, agreement templates (plain text)
+  src/core/                  requests, database, security, validation, email, two-factor codes
+  src/website/               website pages, layout, forms, market and ESG feeds
+  src/portal/                portal logic: accounts, clients, agreements, documents, committee, data journey
+  src/portal/pages/          portal page handlers (sign-in, client, staff, admin)
+  views/website, views/portal  page templates
   sql/schema.sql             database tables (safe to re-import)
   storage/                   uploads, cache, logs, sessions (not in Git)
   bin/dev-router.php         local development router
 ```
+
+**To find the file for a change, see [CODE-MAP.md](CODE-MAP.md).**
 
 ## Security
 
@@ -38,7 +44,8 @@ tshusumetso_app/             private: never inside public_html
 - Two-factor codes cannot be reused; secrets encrypted with `app_key`; recovery codes stored as keyed hashes.
 - CSRF tokens on every portal form; same-origin check on website forms; strict Content-Security-Policy; sessions expire after 30 minutes idle and 12 hours in total.
 - Uploads are checked by content type, stored outside the web root under random names with a SHA-256 fingerprint, and only staff can open them. Every opening is logged.
-- Agreement signatures record name, capacity, email, time, IP address and browser, plus the wording signed.
+- Agreements are generated per client from neutral templates, with a random reference. Signing records name, capacity, email, time, IP address and browser, the exact wording signed and its SHA-256 fingerprint.
+- Every client sees only their own records. Each client has a data journey page (what is held, where, who can see it, every action) and can download their information as JSON.
 
 ## Run it locally
 
@@ -62,6 +69,8 @@ Then open http://localhost:8090 and http://localhost:8090/portal/setup. With mai
 
 ## Before go-live: review
 
-- **Agreement wording** (`lib/portal_model.php`, `AGREEMENTS`): carried over from the previous portal. It names "Kings Forum" and "Tshusumetso Financial Solutions". Have an attorney confirm the wording and the legal entity.
-- **Regulatory wording** across the site: confirm with your compliance adviser whether any services need FAIS / FSP disclosures.
-- **Email deliverability**: SPF and DKIM for tshusumetso.com (cPanel → Email Deliverability).
+- **Legal name**: confirm `legal_name` in `content/company.php` matches the CIPC certificate exactly. It appears in the agreements and the footer.
+- **Agreement wording** (`content/agreements/*.txt`): neutral templates written for this portal. Have an attorney approve them before clients sign.
+- **Retention periods**: decide how long client files, signed agreements and activity records are kept, then add them to the Privacy Policy.
+- **Email deliverability**: SPF and DKIM for tshusumetso.com, after the site is live (cPanel → Email Deliverability).
+- FAIS / FSP disclosures: none required, as confirmed by Tshusumetso.

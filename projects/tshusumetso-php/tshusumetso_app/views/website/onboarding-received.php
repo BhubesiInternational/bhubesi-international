@@ -5,7 +5,7 @@
     <h1>Thank you for choosing Tshusumetso.</h1>
     <p>We are pleased to begin working with you and want the start to be simple and well organised.</p>
     <?php if ($ref): ?>
-    <p>Your reference number is <b style="font-family:var(--font-mono);color:var(--mint)"><?= e($ref) ?></b>. Please quote it in any correspondence.</p>
+    <p>Your reference number is <b style="color:var(--navy);letter-spacing:.04em"><?= e($ref) ?></b>. Please quote it in any correspondence.</p>
     <?php endif; ?>
     <p>We have also emailed you a confirmation. Here is what happens next:</p>
     <ol class="steps-plain">
@@ -16,7 +16,7 @@
     </ol>
     <p>Please do not email your documents. Upload them in the portal once you have access.</p>
     <p>If anything is unclear, email <a href="mailto:<?= e(COMPANY['email']) ?>"><?= e(COMPANY['email']) ?></a> and we will help you complete it.</p>
-    <p class="muted" style="margin-top:28px">Yours sincerely,<br><b style="color:var(--fg)">Princess Ndobe</b><br>Chief Executive Officer, Tshusumetso</p>
+    <p class="muted" style="margin-top:28px">Yours sincerely,<br><b style="color:var(--navy)">Princess Ndobe</b><br>Chief Executive Officer, Tshusumetso</p>
     <p><a class="btn btn-ghost" href="/">Back to home</a></p>
   </div>
 </section>

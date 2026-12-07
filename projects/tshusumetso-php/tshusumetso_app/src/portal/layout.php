@@ -3,7 +3,7 @@
 
 declare(strict_types=1);
 
-const PORTAL_ASSET_VERSION = '20261206';
+const PORTAL_ASSET_VERSION = '20261207';
 
 /** Navigation for each role: [path, label, key]. */
 function portal_nav(array $user): array
@@ -66,7 +66,7 @@ function portal_page(string $title, string $active, array $user, string $body): 
     echo portal_head($title), '<body class="p-body">',
         '<a class="p-skip" href="#main">Skip to content</a>',
         '<header class="p-top"><div class="p-top-in">',
-        '<a class="p-brand" href="/portal"><img src="/assets/img/logo.png" alt="" width="32" height="32"><span>Tshusumetso<small>Client portal</small></span></a>',
+        '<a class="p-brand" href="/portal"><img src="/assets/img/logo.png" alt="Tshusumetso" width="102" height="28"><span>Client portal</span></a>',
         '<button class="p-menu" type="button" aria-expanded="false" aria-controls="p-nav">Menu</button>',
         '<div class="p-user"><span class="p-user-name">', e($user['full_name'] ?: $user['email']), '</span>', $badge,
         '<a href="/portal/security"', $active === 'security' ? ' aria-current="page"' : '', '>Security</a>',
@@ -91,7 +91,7 @@ function portal_auth_page(string $title, string $body): never
 function portal_bare_page(string $title, string $body): string
 {
     return portal_head($title) . '<body class="p-body p-auth"><main class="p-auth-main" id="main">'
-        . '<a class="p-brand p-brand-lg" href="/"><img src="/assets/img/logo.png" alt="" width="40" height="40"><span>Tshusumetso<small>Client portal</small></span></a>'
+        . '<a class="p-brand p-brand-lg" href="/"><img src="/assets/img/logo.png" alt="Tshusumetso" width="124" height="34"><span>Client portal</span></a>'
         . portal_flashes() . $body
         . '<p class="p-auth-foot"><a href="/">tshusumetso.com</a> · <a href="/privacy">Privacy</a> · <a href="mailto:' . e(COMPANY['email']) . '">' . e(COMPANY['email']) . '</a></p>'
         . '</main></body></html>';

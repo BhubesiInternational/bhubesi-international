@@ -23,7 +23,7 @@ After uploading, your home folder looks like this:
 
 1. **Back up the current site.** cPanel → **Backup** → download a full backup. Or cPanel → **File Manager** → select everything in `public_html` → **Compress** → download the zip.
 2. **Note what the current site has that this one does not** (for example a `.well-known` folder used for SSL or email verification). Keep that.
-3. **Data in the old Base44 portal does not move automatically.** If clients already have files there, export what you need from Base44 first, and re-invite those clients after go-live.
+3. **The old Base44 portal holds no client data** (checked 7 December 2026: no clients, documents or agreements, only the owner account), so there is nothing to export. Enquiries sent through the old website's forms went to the company mailbox by email; they stay there.
 
 ## 1. Choose the PHP version
 
@@ -39,7 +39,7 @@ cPanel → **Select PHP Version** (or **MultiPHP Manager**):
 2. **Create New Database**, for example `tshusumetso`. cPanel adds your username in front: `cpaneluser_tshusumetso`. Write the full name down.
 3. **Add New User**, for example `tsh`, with a long generated password. Write down the full user name (`cpaneluser_tsh`) and password.
 4. **Add User To Database**: choose the user and the database, tick **ALL PRIVILEGES**, save.
-5. cPanel → **phpMyAdmin** → click the new database on the left → **Import** → choose `tshusumetso_app/sql/schema.sql` → **Go**. You should see 12 tables.
+5. cPanel → **phpMyAdmin** → click the new database on the left → **Import** → choose `tshusumetso_app/sql/schema.sql` → **Go**. You should see 11 tables.
 
 ## 3. Create the sending mailbox
 
@@ -47,7 +47,7 @@ The site emails enquiry alerts, onboarding confirmations, portal invitations and
 
 1. cPanel → **Email Accounts** → **Create**: `noreply@tshusumetso.com`, with a strong password.
 2. Click **Connect Devices** next to it and note the **Secure SSL/TLS settings**: the outgoing server (usually `mail.tshusumetso.com`) and port `465`.
-3. cPanel → **Email Deliverability**: if SPF or DKIM shows a problem, click **Repair**. Without them, emails land in spam.
+3. cPanel → **Email Deliverability** (SPF and DKIM): agreed to do this after the rebuilt site is live. Until then some portal emails may land in spam, so ask the first clients to check their spam folder.
 
 ## 4. Upload the files
 
@@ -88,7 +88,7 @@ If a page shows "Something went wrong", look in `tshusumetso_app/storage/logs/ph
 ## 8. Create the first administrator
 
 1. Go to `https://www.tshusumetso.com/portal/setup`.
-2. Enter the `setup_key` from `config.php`, your name, email and a password of at least 10 characters.
+2. Enter the `setup_key` from `config.php`, your name, and a password of at least 10 characters. The email is filled in as **info@tshusumetso.com**, the administrator account; keep it.
 3. You are asked to set up **two-factor sign-in**: scan the QR code with Google Authenticator, Microsoft Authenticator or similar, and enter the code. **Save the 10 recovery codes** in a password manager.
 4. Edit `config.php` again and set `'setup_key' => ''`. The setup page then stays switched off.
 

@@ -36,11 +36,8 @@ const SITE_NAV = [
     ['About', '/about'],
     ['Services', '/services'],
     ['ESG advisory', '/esg-advisory'],
-    ['Who we serve', '/#clients'],
-    ['Leadership', '/#team'],
     ['Markets', '/markets'],
     ['Contact', '/contact'],
-    ['Client onboarding', '/onboarding'],
 ];
 
 const FOOTER_NAV = [

@@ -29,7 +29,7 @@ function site_page(array $page): string
 <?php if (!empty($page['noindex'])): ?><meta name="robots" content="noindex">
 <?php endif; ?>
 <link rel="canonical" href="<?= e($url) ?>">
-<meta name="theme-color" content="#06172B">
+<meta name="theme-color" content="#0B1F33">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -44,26 +44,48 @@ function site_page(array $page): string
 <meta property="og:locale" content="en_ZA">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/unbounded-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=<?= $v ?>">
-<link rel="stylesheet" href="/assets/css/site-extra.css?v=<?= $v ?>">
 <?php foreach ($jsonLd as $ld): ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 <?php endforeach; ?>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="masthead">
 <header class="wrap top">
   <a class="brand" href="/"><img src="/assets/img/logo.png" alt="Tshusumetso. Unlocking Africa's Potential" width="125" height="34"></a>
   <nav class="nav" aria-label="Main"><?php foreach (SITE_NAV as [$label, $href]): ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php endforeach; ?><a class="nav-portal" href="/portal">Client portal</a></nav>
-  <a class="btn btn-ghost" href="/contact">Talk to us</a>
+  <a class="btn btn-primary" href="/onboarding">Start onboarding</a>
 </header>
+</div>
 <main id="main">
 <?= $page['body'] ?>
 </main>
-<footer>
-  <div class="wrap"><span>© <span id="yr"><?= date('Y') ?></span> <?= e(COMPANY['name']) ?>. Registration no. <?= e(COMPANY['registration']) ?></span><span><?php
-    echo implode(' · ', array_map(fn($l) => '<a href="' . e($l[1]) . '">' . e($l[0]) . '</a>', FOOTER_NAV)); ?></span></div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/img/logo.png" alt="Tshusumetso" width="117" height="32" loading="lazy">
+        <p>Advisory and finance syndication for infrastructure and ESG-aligned projects across Africa.</p>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <p><?= implode('<br>', array_map('e', COMPANY['address_lines'])) ?></p>
+        <p>Meetings by appointment.</p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <p><a href="mailto:<?= e(COMPANY['email']) ?>"><?= e(COMPANY['email']) ?></a></p>
+        <p><a href="tel:<?= e(COMPANY['phone']) ?>"><?= e(COMPANY['phone_display']) ?></a></p>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul><?php foreach (FOOTER_NAV as [$label, $href]): ?><li><a href="<?= e($href) ?>"><?= e($label) ?></a></li><?php endforeach; ?></ul>
+      </div>
+    </div>
+    <div class="foot-base"><span>© <span id="yr"><?= date('Y') ?></span> <?= e(COMPANY['legal_name']) ?>. Registration no. <?= e(COMPANY['registration']) ?>.</span><span>Personal information is processed under POPIA. See our <a href="/privacy">Privacy Policy</a>.</span></div>
+  </div>
 </footer>
 <script src="/assets/js/nav.js?v=<?= $v ?>" defer></script>
 <?php if (!empty($page['script'])): ?><script src="/assets/js/<?= e($page['script']) ?>.js?v=<?= $v ?>" defer></script>

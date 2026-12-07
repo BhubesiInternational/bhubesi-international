@@ -3,7 +3,7 @@
 
 declare(strict_types=1);
 
-const SITE_ASSET_VERSION = '20261206';
+const SITE_ASSET_VERSION = '20261207';
 
 /** Page metadata and the original page script each page loads. */
 function site_pages(): array
@@ -13,7 +13,7 @@ function site_pages(): array
             'description' => 'Tshusumetso connects global investors and development funders with infrastructure and ESG-aligned projects across Africa, and structures the capital so they get built.'],
         '/about' => ['view' => 'about', 'title' => 'About Tshusumetso | Leadership and company details',
             'description' => 'Meet the leadership of Tshusumetso, who structure capital for infrastructure and ESG-aligned projects across Africa, and see our company details.'],
-        '/services' => ['view' => 'services', 'script' => 'services', 'title' => 'Core services | Tshusumetso',
+        '/services' => ['view' => 'services', 'title' => 'Core services | Tshusumetso',
             'description' => 'Boutique advisory that connects global funders with African projects: stakeholder engagement, deal structuring, de-risking, ESG and DFI reporting, and execution to financial close.'],
         '/esg-advisory' => ['view' => 'esg-advisory', 'script' => 'esg', 'title' => 'ESG, Equator Principles and sustainable finance advisory | Tshusumetso',
             'description' => 'Equator Principles, IFC Performance Standards and sustainable finance advisory for banks, developers and corporates, with a live ESG news monitor focused on Africa.'],

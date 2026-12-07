@@ -6,13 +6,18 @@
         <p class="lede">Tshusumetso connects global investors and development funders with infrastructure and ESG-aligned projects across Africa, and structures the capital so those projects get built.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/contact">Start a conversation</a>
-          <a class="btn btn-ghost" href="/#services">What we do</a>
+          <a class="btn btn-ghost" href="/services">Our services</a>
         </div>
+        <ul class="hero-facts">
+          <li><b>Development finance</b>Blended structures, DFIs and impact capital</li>
+          <li><b>ESG and Equator Principles</b>IFC Performance Standards alignment</li>
+          <li><b>Parktown, Johannesburg</b>Meetings by appointment</li>
+        </ul>
       </div>
-    </div>
-    <div class="stage" id="stage">
-      <canvas id="map" role="img" aria-label="Animated map of Africa. Points of light leave Johannesburg for cities across the continent, and each arrival lights up the land around it."></canvas>
-      <p class="legend" aria-label="Map key"><span class="sr">Map key: </span><span><i class="cap"></i>Capital</span> <span><i class="imp"></i>Impact</span></p>
+      <figure class="hero-figure">
+        <img src="/assets/img/office-princess.jpg?v=20261201" alt="Princess Ndobe, Chief Executive Officer, at the Tshusumetso offices" width="800" height="1000" fetchpriority="high">
+        <figcaption>Princess Ndobe, Chief Executive Officer</figcaption>
+      </figure>
     </div>
   </div>
 
@@ -24,10 +29,10 @@
         <p>From the first feasibility study to the last community training session, each service reduces risk for the people putting money in and raises the odds the project lasts.</p>
       </div>
       <div class="cards">
-        <article class="card"><div class="glyph"><canvas data-glyph="derisk" aria-hidden="true"></canvas></div><h3>Project development and de-risking</h3><p>Feasibility studies, regulatory navigation, ESG integration and stakeholder engagement that turn an idea into something a funder can back.</p></article>
-        <article class="card"><div class="glyph"><canvas data-glyph="stack" aria-hidden="true"></canvas></div><h3>Financial structuring</h3><p>Blended finance that combines concessional capital, guarantees, private equity and grants into one workable structure.</p></article>
-        <article class="card"><div class="glyph"><canvas data-glyph="arcs" aria-hidden="true"></canvas></div><h3>ESG and impact advisory</h3><p>Alignment with frameworks including IFC standards, the Equator Principles, SBTi and the EU Taxonomy.</p><a class="more" href="/esg-advisory">ESG advisory and live monitor</a></article>
-        <article class="card"><div class="glyph"><canvas data-glyph="net" aria-hidden="true"></canvas></div><h3>Capacity building</h3><p>Training and governance support for local governments, developers and communities, so projects keep working after financial close.</p></article>
+        <article class="card"><h3>Project development and de-risking</h3><p>Feasibility studies, regulatory navigation, ESG integration and stakeholder engagement that turn an idea into something a funder can back.</p></article>
+        <article class="card"><h3>Financial structuring</h3><p>Blended finance that combines concessional capital, guarantees, private equity and grants into one workable structure.</p></article>
+        <article class="card"><h3>ESG and impact advisory</h3><p>Alignment with frameworks including IFC standards, the Equator Principles, SBTi and the EU Taxonomy.</p><a class="more" href="/esg-advisory">ESG advisory</a></article>
+        <article class="card"><h3>Capacity building</h3><p>Training and governance support for local governments, developers and communities, so projects keep working after financial close.</p></article>
       </div>
       <div class="cta-row"><a class="btn btn-ghost" href="/services">See all core services</a><a class="btn btn-ghost" href="/esg-advisory">ESG and Equator Principles advisory</a></div>
     </div>
@@ -52,7 +57,7 @@
 
   <?= view('website/partials/process') ?>
 
-<section id="team" style="padding-top:0">
+<section id="team">
     <div class="wrap">
       <div class="sec-head"><p class="eyebrow">Leadership</p><h2>The people behind the structure</h2></div>
       <div class="people">
@@ -63,7 +68,7 @@
     </div>
   </section>
 
-  <section id="portal" class="pt-sec">
+  <section id="portal" class="pt-sec alt">
     <div class="wrap">
       <div class="pt-grid">
         <div class="pt-copy">
@@ -79,26 +84,19 @@
           <div class="cta-row"><a class="btn btn-primary" href="/portal">Sign in to the client portal</a><a class="btn btn-ghost" href="/onboarding">Not a client yet? Start onboarding</a></div>
           <p class="fine">Access is by invitation. Protected under POPIA.</p>
         </div>
-        <div class="pt-mock" aria-hidden="true">
-          <div class="pt-win">
-            <div class="pt-bar"><i></i><i></i><i></i><span>Client portal</span></div>
-            <p class="pt-eyebrow">Your organisation</p>
-            <p class="pt-h">Good morning</p>
-            <div class="pt-card">
-              <div class="pt-row"><b>Portfolio funding application</b><span class="pt-pill">Under verification</span></div>
-              <ol class="pt-track"><li class="d">Draft</li><li class="d">Submitted</li><li class="n">Verification</li><li>Verified</li><li>Committee</li><li>Decision</li></ol>
-              <div class="pt-next"><small>Your next step</small><b>Reply to the analyst&rsquo;s question</b></div>
-            </div>
-            <div class="pt-docs"><span class="ok">Company registration</span><span class="ok">Tax compliance</span><span class="q">Bank statements</span><span>Financial model</span></div>
-          </div>
-        </div>
+        <dl class="pt-facts">
+          <div><dt>By invitation only</dt><dd>Portal accounts are created by Tshusumetso after we review your onboarding form. There is no public sign-up.</dd></div>
+          <div><dt>Two-step sign-in</dt><dd>Every account uses a password and a one-time code from an authenticator app.</dd></div>
+          <div><dt>Your information only</dt><dd>Each client sees only their own application, agreements and documents, and can download a copy of the personal information we hold.</dd></div>
+          <div><dt>Documents kept private</dt><dd>Uploads are stored outside the public website and can be opened only by you and Tshusumetso staff, through the portal.</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
   <?= view('website/partials/faq') ?>
 
-<section id="contact" style="padding-top:0">
+<section id="contact" class="alt">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Contact</p><h2>Tell us about the project</h2></div>
     <?= view('website/partials/contact-block') ?>
