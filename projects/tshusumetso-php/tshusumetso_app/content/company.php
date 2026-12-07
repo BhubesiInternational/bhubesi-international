@@ -1,6 +1,6 @@
 <?php
-// The company facts the website repeats: header, footer, contact details, structured data and emails.
-// Everything here comes from the published tshusumetso.com site. Change it here and every page follows.
+// Company details shown across the website and in emails: name, registration, contact details, leadership and menus.
+// Edit the text between the quotes; keep the punctuation around it.
 
 declare(strict_types=1);
 
@@ -52,37 +52,3 @@ const FOOTER_NAV = [
     ['Privacy', '/privacy'],
     ['Terms', '/terms'],
 ];
-
-/** schema.org FinancialService, as the original home page published it. */
-function organization_json_ld(): array
-{
-    $url = site_url();
-    return [
-        '@context' => 'https://schema.org',
-        '@type' => 'FinancialService',
-        'name' => COMPANY['name'],
-        'url' => $url . '/',
-        'logo' => $url . '/assets/img/logo.png',
-        'image' => $url . '/assets/img/og-image.jpg',
-        'email' => COMPANY['email'],
-        'telephone' => COMPANY['phone'],
-        'slogan' => COMPANY['tagline'],
-        'contactPoint' => [[
-            '@type' => 'ContactPoint',
-            'contactType' => 'customer service',
-            'email' => COMPANY['email'],
-            'telephone' => COMPANY['phone'],
-            'areaServed' => 'ZA',
-            'availableLanguage' => 'English',
-        ]],
-        'address' => [
-            '@type' => 'PostalAddress',
-            'streetAddress' => COMPANY['street'],
-            'addressLocality' => COMPANY['locality'],
-            'addressRegion' => COMPANY['region'],
-            'postalCode' => COMPANY['postal_code'],
-            'addressCountry' => COMPANY['country'],
-        ],
-        'areaServed' => 'Africa',
-    ];
-}

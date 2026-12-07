@@ -1,5 +1,5 @@
 <?php
-// Portal layout, small view helpers and the portal's routes.
+// The portal's page frame (header, menu, messages) and small display helpers used by the portal pages.
 
 declare(strict_types=1);
 
@@ -96,8 +96,6 @@ function portal_bare_page(string $title, string $body): string
         . '</main></body></html>';
 }
 
-// --- helpers used by the portal views ---------------------------------------------------------------------------
-
 function pill(string $text, string $tone = 'neutral'): string
 {
     return '<span class="p-pill p-pill-' . e($tone) . '">' . e($text) . '</span>';
@@ -144,45 +142,4 @@ function select_options(array $options, string $selected): string
 function empty_state(string $text): string
 {
     return '<p class="p-empty">' . e($text) . '</p>';
-}
-
-// --- routes -----------------------------------------------------------------------------------------------------
-
-function portal_dispatch(string $path): never
-{
-    start_session();
-    header('Cache-Control: no-store');
-    header('X-Robots-Tag: noindex, nofollow');
-    $path = rtrim($path, '/') ?: '/portal';
-
-    $routes = [
-        '/portal' => 'page_overview',
-        '/portal/login' => 'page_login',
-        '/portal/mfa' => 'page_mfa_challenge',
-        '/portal/logout' => 'page_logout',
-        '/portal/invite' => 'page_accept_invite',
-        '/portal/forgot' => 'page_forgot_password',
-        '/portal/reset' => 'page_reset_password',
-        '/portal/register' => 'page_register',
-        '/portal/verify' => 'page_verify_email',
-        '/portal/setup' => 'page_setup',
-        '/portal/security' => 'page_security',
-        '/portal/onboarding' => 'page_client_onboarding',
-        '/portal/documents' => 'page_client_documents',
-        '/portal/gates' => 'page_client_gates',
-        '/portal/submission' => 'page_client_submission',
-        '/portal/inbox' => 'page_inbox',
-        '/portal/clients' => 'page_clients',
-        '/portal/verification' => 'page_verification',
-        '/portal/committee' => 'page_committee',
-        '/portal/team' => 'page_team',
-        '/portal/activity' => 'page_activity',
-    ];
-    if (isset($routes[$path])) $routes[$path]();
-
-    if (preg_match('#^/portal/clients/(\d+)$#', $path, $m)) page_client_file((int) $m[1]);
-    if (preg_match('#^/portal/files/(\d+)$#', $path, $m)) page_document_file((int) $m[1]);
-    if (preg_match('#^/portal/inbox/(enquiry|request)/(\d+)$#', $path, $m)) page_inbox_item($m[1], (int) $m[2]);
-
-    abort(404, 'The page you asked for does not exist.');
 }

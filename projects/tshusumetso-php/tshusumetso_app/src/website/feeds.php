@@ -1,10 +1,5 @@
 <?php
-// The live data behind the Markets page and the ESG monitor (served at /markets-data.php and /esg-data.php, the
-// original addresses, so the original page scripts are unchanged).
-//
-// Everything is public information from public sources: exchange rates from Frankfurter (ECB reference rates), metal
-// spot prices from gold-api.com and publishers' RSS headlines. Nothing about visitors is sent or stored. The results
-// are cached in tshusumetso_app/storage/cache (see feed_response in site.php).
+// Live headlines and market figures for the Markets and ESG advisory pages, fetched from public sources and cached.
 
 declare(strict_types=1);
 
@@ -285,4 +280,40 @@ function build_esg_feed(): array
         'frameworks' => $frameworks,
         'lenses' => $lenses,
     ];
+}
+
+/** Serve a feed from a file cache; rebuild it when older than $ttl seconds, keep the old copy if a rebuild fails. */
+function feed_response(string $name, callable $build, int $ttl): never
+{
+    $file = STORAGE . "/cache/feed-{$name}.json";
+    $age = is_file($file) ? time() - filemtime($file) : PHP_INT_MAX;
+    $json = $age < $ttl ? @file_get_contents($file) : false;
+
+    if ($json === false) {
+        $lock = fopen($file . '.lock', 'c');
+        if ($lock && flock($lock, LOCK_EX | LOCK_NB)) {
+            try {
+                $data = $build();
+                $json = json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+                file_put_contents($file . '.tmp', $json);
+                rename($file . '.tmp', $file);
+            } catch (Throwable $e) {
+                error_log("Feed {$name} failed: " . $e->getMessage());
+            } finally {
+                flock($lock, LOCK_UN);
+            }
+        }
+        if ($lock) fclose($lock);
+        if ($json === false && is_file($file)) $json = file_get_contents($file); // another request is rebuilding
+    }
+    if (!$json) {
+        http_response_code(503);
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        exit('{"error":"unavailable"}');
+    }
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: public, max-age=60');
+    echo $json;
+    exit;
 }

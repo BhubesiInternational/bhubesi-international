@@ -27,7 +27,7 @@
     <article class="sv-detail mk-reveal" id="execution"><h3>Ongoing stakeholder liaison and project execution</h3><div><p>Our hands-on approach continues throughout the project lifecycle, so the project is delivered and stakeholders stay aligned. We:</p><ul class="tick"><li>Coordinate with local authorities, businesses and communities for smooth execution.</li><li>Handle regulatory compliance and facilitate approvals.</li><li>Provide project management support to keep the project on track, from initial concept to final completion.</li></ul></div></article>
   </div></section>
 
-  <?= view('site/partials/sectors') ?>
+  <?= view('website/partials/sectors') ?>
 
 <section id="advisory"><div class="wrap">
     <div class="sec-head"><p class="eyebrow">Advisory services</p><h2>Strategic advice for investors and governments</h2><p>Alongside our hands-on project services, we advise investors and local governments on strategy.</p></div>

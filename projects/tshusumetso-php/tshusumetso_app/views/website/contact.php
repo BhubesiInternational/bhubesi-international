@@ -14,7 +14,7 @@
 </section>
 <section id="contact">
   <div class="wrap">
-    <?= view('site/partials/contact-block') ?>
+    <?= view('website/partials/contact-block') ?>
   </div>
 </section>
-<?= view('site/partials/faq') ?>
+<?= view('website/partials/faq') ?>

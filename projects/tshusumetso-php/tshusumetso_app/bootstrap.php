@@ -51,8 +51,10 @@ ini_set('log_errors', '1');
 ini_set('error_log', STORAGE . '/logs/php-error.log');
 error_reporting(E_ALL);
 
-foreach (['http', 'db', 'security', 'validate', 'mailer', 'company', 'totp', 'feeds', 'site', 'portal_auth', 'portal_model', 'portal_view', 'portal_pages'] as $lib) {
-    require APP_ROOT . "/lib/{$lib}.php";
+// Load the code. Order: wording and company details, then shared tools, then the website, then the portal.
+// See CODE-MAP.md in the project folder for what each file does.
+foreach (['content', 'src/core', 'src/website', 'src/portal', 'src/portal/pages'] as $folder) {
+    foreach (glob(APP_ROOT . '/' . $folder . '/*.php') as $file) require $file;
 }
 
 set_exception_handler(function (Throwable $e): void {

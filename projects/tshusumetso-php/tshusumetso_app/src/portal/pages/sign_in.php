@@ -1,94 +1,7 @@
 <?php
-// Portal accounts: sign-in, sign-out, invitations, password resets, optional self-registration, two-factor sign-in
-// and the one-time creation of the first administrator.
-//
-// A session is "signed in" only when $_SESSION['uid'] is set, which happens after the password AND, when the account
-// has two-factor sign-in, the authenticator code. Staff roles must set up two-factor sign-in before anything else.
+// Sign-in pages: sign in, two-factor code, sign out, invitation, password reset, registration and first-administrator setup.
 
 declare(strict_types=1);
-
-const ROLE_LABELS = ['client' => 'Client', 'credit_analyst' => 'Credit analyst', 'admin' => 'Administrator'];
-
-function current_user(): ?array
-{
-    static $cache = null;
-    static $loadedFor = null;
-    $uid = $_SESSION['uid'] ?? null;
-    if (!$uid) return null;
-    if ($loadedFor === $uid && $cache) return $cache;
-    $user = db_one('SELECT * FROM users WHERE id = ?', [$uid]);
-    if (!$user || $user['status'] !== 'active') {
-        session_unset();
-        return null;
-    }
-    $loadedFor = $uid;
-    return $cache = $user;
-}
-
-function is_staff(array $user): bool
-{
-    return in_array($user['role'], ['admin', 'credit_analyst'], true);
-}
-
-function mfa_required(array $user): bool
-{
-    return in_array($user['role'], (array) config('portal.mfa_required_roles', []), true);
-}
-
-/** The signed-in user, or a redirect to the sign-in page that comes back here afterwards. */
-function require_user(): array
-{
-    $user = current_user();
-    if (!$user) {
-        $_SESSION['return_to'] = $_SERVER['REQUEST_URI'] ?? '/portal';
-        redirect('/portal/login');
-    }
-    // Staff must have two-factor sign-in before using the portal.
-    if (mfa_required($user) && !$user['totp_enabled_at'] && !str_starts_with(request_path(), '/portal/security')) {
-        flash('info', 'Set up two-factor sign-in to continue. Your role requires it.');
-        redirect('/portal/security');
-    }
-    return $user;
-}
-
-function require_staff_user(): array
-{
-    $user = require_user();
-    if (!is_staff($user)) abort(403, 'This area is for Tshusumetso staff.');
-    return $user;
-}
-
-function require_admin_user(): array
-{
-    $user = require_user();
-    if ($user['role'] !== 'admin') abort(403, 'Only an administrator can do this.');
-    return $user;
-}
-
-function hash_password(string $password): string
-{
-    return password_hash($password, defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_DEFAULT);
-}
-
-/** Finish signing in: new session id, remember the user, record it. */
-function complete_login(array $user): never
-{
-    session_regenerate_id(true);
-    unset($_SESSION['pending_uid'], $_SESSION['pending_at']);
-    $_SESSION['uid'] = (int) $user['id'];
-    $_SESSION['csrf'] = bin2hex(random_bytes(32));
-    db_run('UPDATE users SET failed_logins = 0, locked_until = NULL, last_login_at = NOW() WHERE id = ?', [$user['id']]);
-    if (password_needs_rehash((string) $user['password_hash'], defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_DEFAULT)) {
-        // The plain password is not available here; it is rehashed on the next password change.
-    }
-    log_activity(null, $user, 'Signed in');
-    $to = $_SESSION['return_to'] ?? '/portal';
-    unset($_SESSION['return_to']);
-    if (!is_string($to) || !str_starts_with($to, '/portal') || str_starts_with($to, '//')) $to = '/portal';
-    redirect($to);
-}
-
-// --- sign in / out ----------------------------------------------------------------------------------------------
 
 function page_login(): never
 {
@@ -189,62 +102,6 @@ function page_logout(): never
     redirect('/portal/login');
 }
 
-// --- tokens: invitations, resets, email codes -------------------------------------------------------------------
-
-function create_token(int $userId, string $type, int $ttlSeconds, ?string $plain = null): string
-{
-    $plain ??= random_token();
-    db_run('UPDATE auth_tokens SET used_at = NOW() WHERE user_id = ? AND type = ? AND used_at IS NULL', [$userId, $type]);
-    db_insert('auth_tokens', [
-        'user_id' => $userId,
-        'type' => $type,
-        'token_hash' => hash('sha256', $plain),
-        'expires_at' => date('Y-m-d H:i:s', time() + $ttlSeconds),
-    ]);
-    return $plain;
-}
-
-function find_token(string $plain, string $type): ?array
-{
-    if ($plain === '' || strlen($plain) > 100) return null;
-    return db_one(
-        'SELECT t.*, u.email, u.full_name, u.status AS user_status FROM auth_tokens t JOIN users u ON u.id = t.user_id
-         WHERE t.token_hash = ? AND t.type = ? AND t.used_at IS NULL AND t.expires_at > NOW()',
-        [hash('sha256', $plain), $type]
-    );
-}
-
-/**
- * Invite someone (a client from the website inbox, or a colleague from Team). Creates the account if needed and
- * emails a link, valid for 7 days, to choose a password.
- */
-function invite_user(string $email, string $fullName, string $role, array $invitedBy): array
-{
-    $email = normalise_email($email);
-    $user = db_one('SELECT * FROM users WHERE email = ?', [$email]);
-    if ($user && $user['status'] === 'active') return ['user' => $user, 'sent' => false, 'existing' => true];
-    if (!$user) {
-        $id = db_insert('users', ['email' => $email, 'full_name' => $fullName, 'role' => $role, 'status' => 'invited']);
-        $user = db_one('SELECT * FROM users WHERE id = ?', [$id]);
-    } else {
-        db_update('users', (int) $user['id'], ['role' => $role, 'full_name' => $fullName ?: $user['full_name'], 'status' => 'invited']);
-    }
-    $token = create_token((int) $user['id'], 'invite', 7 * 86400);
-    $link = site_url('/portal/invite?token=' . rawurlencode($token));
-    $who = $invitedBy['full_name'] ?: 'Tshusumetso';
-    $intro = $role === 'client'
-        ? "{$who} has invited you to the Tshusumetso client portal. There you sign the NDA, upload your verification documents and follow your application to the credit committee."
-        : "{$who} has invited you to the Tshusumetso portal as " . strtolower(ROLE_LABELS[$role]) . '.';
-    $sent = send_mail(
-        $email,
-        'Your invitation to the Tshusumetso portal',
-        ($fullName ? "Dear {$fullName},\n\n" : "Hello,\n\n") . $intro
-        . "\n\nChoose your password here (the link works for 7 days and only once):\n{$link}\n\n"
-        . "If you did not expect this email, you can ignore it.\n\nTshusumetso\n" . COMPANY['email']
-    );
-    return ['user' => $user, 'sent' => $sent, 'existing' => false, 'link' => $link];
-}
-
 function page_accept_invite(): never
 {
     $plain = query_str('token', 100) ?: post_str('token', 100);
@@ -331,8 +188,6 @@ function page_reset_password(): never
     portal_auth_page('Choose a new password', view('portal/auth/reset', ['token' => $plain, 'error' => $error]));
 }
 
-// --- self-registration (only when portal.allow_self_registration is true) ---------------------------------------
-
 function page_register(): never
 {
     if (!config('portal.allow_self_registration', false)) {
@@ -400,8 +255,6 @@ function page_verify_email(): never
     portal_auth_page('Check your email', view('portal/auth/verify', ['email' => $email, 'error' => $error]));
 }
 
-// --- first administrator ----------------------------------------------------------------------------------------
-
 function page_setup(): never
 {
     $key = (string) config('setup_key', '');
@@ -432,81 +285,4 @@ function page_setup(): never
         }
     }
     portal_auth_page('Set up the portal', view('portal/auth/setup', ['error' => $error, 'old' => $old]));
-}
-
-// --- security: password and two-factor sign-in -----------------------------------------------------------------
-
-function page_security(): never
-{
-    $user = require_user();
-    $newCodes = null;
-    if (is_post()) {
-        require_csrf();
-        $action = post_str('action', 30);
-        if ($action === 'password') {
-            $current = (string) ($_POST['current_password'] ?? '');
-            $password = (string) ($_POST['password'] ?? '');
-            if (!password_verify($current, (string) $user['password_hash'])) flash('error', 'Your current password is not right.');
-            elseif ($p = password_problem($password)) flash('error', $p);
-            elseif ($password !== ($_POST['password_confirm'] ?? '')) flash('error', 'The two new passwords do not match.');
-            else {
-                db_run('UPDATE users SET password_hash = ?, password_changed_at = NOW() WHERE id = ?', [hash_password($password), $user['id']]);
-                session_regenerate_id(true);
-                log_activity(null, $user, 'Changed their password');
-                flash('success', 'Password changed.');
-            }
-            redirect('/portal/security');
-        }
-        if ($action === 'mfa_start') {
-            $_SESSION['mfa_setup_secret'] = totp_new_secret();
-            redirect('/portal/security#mfa');
-        }
-        if ($action === 'mfa_confirm') {
-            $secret = $_SESSION['mfa_setup_secret'] ?? '';
-            $step = $secret ? totp_verify($secret, post_str('code', 10)) : null;
-            if ($step === null) {
-                flash('error', 'That code is not right. Check that your phone shows the correct time, then enter the newest code.');
-                redirect('/portal/security#mfa');
-            }
-            [$plain, $hashes] = new_recovery_codes();
-            db_run('UPDATE users SET totp_secret = ?, totp_enabled_at = NOW(), totp_last_step = ?, recovery_codes = ? WHERE id = ?', [
-                encrypt_secret($secret), $step, json_encode($hashes), $user['id'],
-            ]);
-            unset($_SESSION['mfa_setup_secret']);
-            log_activity(null, $user, 'Turned on two-factor sign-in');
-            $_SESSION['show_recovery'] = $plain;
-            flash('success', 'Two-factor sign-in is on.');
-            redirect('/portal/security#recovery');
-        }
-        if ($action === 'recovery_new' && $user['totp_enabled_at']) {
-            [$plain, $hashes] = new_recovery_codes();
-            db_run('UPDATE users SET recovery_codes = ? WHERE id = ?', [json_encode($hashes), $user['id']]);
-            log_activity(null, $user, 'Created new recovery codes');
-            $_SESSION['show_recovery'] = $plain;
-            redirect('/portal/security#recovery');
-        }
-        if ($action === 'mfa_off' && $user['totp_enabled_at']) {
-            if (mfa_required($user)) flash('error', 'Your role requires two-factor sign-in, so it cannot be switched off.');
-            elseif (!password_verify((string) ($_POST['current_password'] ?? ''), (string) $user['password_hash'])) flash('error', 'Your password is not right.');
-            else {
-                db_run('UPDATE users SET totp_secret = NULL, totp_enabled_at = NULL, totp_last_step = NULL, recovery_codes = NULL WHERE id = ?', [$user['id']]);
-                log_activity(null, $user, 'Turned off two-factor sign-in');
-                flash('success', 'Two-factor sign-in is off.');
-            }
-            redirect('/portal/security');
-        }
-        redirect('/portal/security');
-    }
-    $newCodes = $_SESSION['show_recovery'] ?? null;
-    unset($_SESSION['show_recovery']);
-    $user = db_one('SELECT * FROM users WHERE id = ?', [$user['id']]);
-    $setupSecret = $_SESSION['mfa_setup_secret'] ?? null;
-    portal_page('Security', 'security', $user, view('portal/security', [
-        'user' => $user,
-        'setupSecret' => $setupSecret,
-        'setupUri' => $setupSecret ? totp_uri($setupSecret, $user['email']) : null,
-        'newCodes' => $newCodes,
-        'codesLeft' => count(json_list($user['recovery_codes'])),
-        'required' => mfa_required($user),
-    ]));
 }

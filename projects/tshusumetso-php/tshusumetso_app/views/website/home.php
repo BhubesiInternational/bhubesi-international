@@ -50,7 +50,7 @@
     </div>
   </section>
 
-  <?= view('site/partials/process') ?>
+  <?= view('website/partials/process') ?>
 
 <section id="team" style="padding-top:0">
     <div class="wrap">
@@ -96,11 +96,11 @@
     </div>
   </section>
 
-  <?= view('site/partials/faq') ?>
+  <?= view('website/partials/faq') ?>
 
 <section id="contact" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Contact</p><h2>Tell us about the project</h2></div>
-    <?= view('site/partials/contact-block') ?>
+    <?= view('website/partials/contact-block') ?>
   </div>
 </section>
