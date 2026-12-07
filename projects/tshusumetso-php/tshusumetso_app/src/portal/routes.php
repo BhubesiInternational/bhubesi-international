@@ -53,6 +53,14 @@ function client_context(): array
     $user = require_user();
     if (is_staff($user)) redirect('/portal/clients');
     $client = ensure_client_for_user($user);
+    if (is_closed($client)) {
+        if (is_post()) {
+            flash('error', 'This engagement is closed, so the file can no longer be changed.');
+            redirect('/portal');
+        }
+        flash('info', 'This engagement closed on ' . fmt_date($client['closed_at']) . ' (' . (CLOSE_OUTCOMES[$client['closed_outcome']] ?? 'closed')
+            . '). Your file will be deleted from the portal. Download a copy of your information from My data journey before then.');
+    }
     return [$user, client_bundle((int) $client['id'])];
 }
 

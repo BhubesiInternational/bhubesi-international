@@ -3,6 +3,7 @@ $canReview = in_array($stage, ['onboarding', 'verification'], true); ?>
 <p><a href="/portal/clients">← All clients</a> · <a href="/portal/clients/<?= (int) $client['id'] ?>/journey">Data journey</a></p>
 <div class="p-file-head">
   <?= stage_pill($stage) ?>
+  <?php if (is_closed($client)): ?><?= pill('Closed: ' . (CLOSE_OUTCOMES[$client['closed_outcome']] ?? ''), 'neutral') ?><?php endif; ?>
   <span><?= e($client['client_user_email']) ?> · <?= $portalUser ? (['active' => 'joined the portal', 'invited' => 'invitation sent, not yet joined', 'disabled' => 'access switched off'][$portalUser['status']]) : 'no portal login' ?><?= $portalUser && $portalUser['last_login_at'] ? ' · last sign-in ' . e(fmt_date($portalUser['last_login_at'], true)) : '' ?></span>
   <?php if ($request): ?><a href="/portal/inbox/request/<?= (int) $request['id'] ?>">Website request <?= e($request['reference']) ?></a><?php endif; ?>
   <?php if (!$portalUser || $portalUser['status'] === 'invited'): ?>
@@ -78,6 +79,25 @@ $canReview = in_array($stage, ['onboarding', 'verification'], true); ?>
       <label class="p-field"><span>Registration number</span><input name="registration_number" value="<?= e($client['registration_number']) ?>" maxlength="80"></label>
       <button class="p-btn p-btn-ghost" type="submit">Save</button></form>
     <p class="p-small p-muted">Opened <?= e(fmt_date($client['created_at'])) ?><?= $client['self_registered'] ? ' (self-registered)' : '' ?>.</p>
+  </section>
+  <section class="p-card" id="retention"><h2 class="p-h2">Close and delete</h2>
+    <p class="p-small p-muted">A client file is kept until the capital is deployed or rejected and all parties are satisfied. Then close the engagement; an administrator deletes the file.</p>
+    <?php if (!is_closed($client)): ?>
+    <form method="post" class="p-form"><?= csrf_field() ?><input type="hidden" name="action" value="close">
+      <label class="p-field"><span>Outcome</span><select name="outcome" required><option value="">Choose…</option><?php foreach (CLOSE_OUTCOMES as $k => $label): ?><option value="<?= e($k) ?>"><?= e($label) ?></option><?php endforeach; ?></select></label>
+      <label class="p-field"><span>Note <small>(optional)</small></span><input name="note" maxlength="300"></label>
+      <label class="p-check"><input type="checkbox" name="settled" value="yes" required> All parties are satisfied and nothing is outstanding.</label>
+      <button class="p-btn p-btn-ghost" type="submit" data-confirm="Close this engagement? The client will be told their file is to be deleted.">Close the engagement</button></form>
+    <?php else: ?>
+    <p>Closed on <?= e(fmt_date($client['closed_at'])) ?> by <?= e($client['closed_by_email']) ?>: <strong><?= e(CLOSE_OUTCOMES[$client['closed_outcome']] ?? '') ?></strong>.</p>
+    <?php if ($user['role'] === 'admin'): ?>
+    <p class="p-small">Before deleting, download anything Tshusumetso must keep, for example a <a href="/portal/clients/<?= $cid ?>/agreements/mutual_nda">signed agreement</a> whose confidentiality period is still running.</p>
+    <form method="post" class="p-form"><?= csrf_field() ?><input type="hidden" name="action" value="delete">
+      <label class="p-field"><span>Type the company name to confirm: <?= e($client['company_name']) ?></span><input name="confirm_name" required maxlength="200" autocomplete="off"></label>
+      <button class="p-btn p-btn-danger" type="submit" data-confirm="Delete this client file permanently? This cannot be undone.">Delete the file permanently</button></form>
+    <form method="post" class="p-inline"><?= csrf_field() ?><input type="hidden" name="action" value="reopen"><button class="p-link" type="submit">Reopen the engagement</button></form>
+    <?php else: ?><p class="p-small p-muted">An administrator can now delete the file.</p><?php endif; ?>
+    <?php endif; ?>
   </section>
   <section class="p-card"><h2 class="p-h2">Activity</h2>
     <?php if (!$activity): echo empty_state('Nothing yet.'); else: ?>

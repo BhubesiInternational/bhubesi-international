@@ -1,6 +1,6 @@
   <section class="page-hero"><div class="wrap prose">
     <p class="eyebrow">Legal</p><h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 1 December 2026</p>
+    <p class="updated">Last updated: 7 December 2026</p>
     <p>Tshusumetso (registration no. 2024/704201/07, Suite 5 Kopano on Empire, 30 Wellington Road, Parktown, Johannesburg, Gauteng, 2193) is the responsible party for personal information collected through this website. This policy explains what we collect, why, and your rights under the Protection of Personal Information Act, 2013 (POPIA).</p>
 
     <h2>What we collect</h2>
@@ -23,19 +23,21 @@
     <p>Some providers may store or process information outside South Africa. Where that happens, we take reasonable steps to make sure the information remains protected.</p>
 
     <h2>How long we keep it</h2>
-    <p>We keep personal information only for as long as we need it for the purposes above. Records we must keep under FICA are retained for at least five years after the business relationship ends. Enquiries that do not lead to an engagement are deleted when they are no longer needed.</p>
+    <p>We keep a client&rsquo;s information (the onboarding form, the portal account, the onboarding pack, signed agreements, documents and the record of activity on the file) until the capital for the project has been deployed or has been rejected, and all parties are satisfied that nothing is outstanding. We then close the engagement, tell the client, and delete the file from our client portal. The client can download a copy of their information before it is deleted.</p>
+    <p>Uploaded verification documents are deleted sooner: when the application is released to our credit committee, only the list of document titles is kept.</p>
+    <p>We keep information longer only where a law requires us to, or where we need it to establish, exercise or defend a legal claim, for example to enforce confidentiality obligations in a signed agreement that are still running. Enquiries that do not lead to an engagement are deleted when they are no longer needed.</p>
 
     <h2>How we protect it</h2>
     <p>We use encrypted connections (HTTPS), restrict access to the mailboxes that receive form submissions, limit how often forms can be submitted, and apply security controls to the website and hosting account. No system is completely secure, so please do not send sensitive documents by unsecured means. If we learn of a breach that affects your information, we will notify you and the Information Regulator as the law requires.</p>
 
     <h2>Client portal</h2>
-    <p>Clients use our client portal by invitation. It is hosted for us by our technology provider, Base44, and is reached through tshusumetso.com/portal. In it we process the information, agreements, messages and documents you provide, only to assess, structure and fund your application. Only you and the Tshusumetso staff working on your case can see your information. Records that the law requires us to keep, for example under FICA, are held for the required period. The portal uses sign-in cookies set by the portal itself.</p>
+    <p>Clients use our client portal by invitation, at tshusumetso.com/portal. It runs on the same hosting as this website. In it we process the information, agreements and documents you provide, only to assess, structure and fund your application. Each client sees only their own file, and only Tshusumetso staff can open uploaded documents; every opening is logged. Sign-in requires a password and a one-time code. Your &ldquo;My data journey&rdquo; page shows what we hold, where it is kept, who can see it and every action on your file, and lets you download a copy. The portal uses one sign-in cookie, which ends when you sign out or after a period of inactivity.</p>
 
     <h2>Cookies and tracking</h2>
-    <p>This website does not use advertising or analytics cookies. Our forms use a short-lived technical session cookie to help prevent abuse. The Markets page is prepared on our server: your browser does not contact any outside data provider, and no information about you is sent to them. Fonts are hosted on our own servers, so your browser does not contact third-party font providers. If we add analytics in future, we will update this policy first.</p>
+    <p>This website does not use advertising or analytics cookies. The public pages set no cookies; the only cookie is the client portal&rsquo;s sign-in cookie described above. The Markets page is prepared on our server: your browser does not contact any outside data provider, and no information about you is sent to them. The ESG news list works the same way. Fonts are hosted on our own servers, so your browser does not contact third-party font providers. If we add analytics in future, we will update this policy first.</p>
 
     <h2>Your rights</h2>
-    <p>You may ask us to confirm what personal information we hold about you, to correct or delete it, to stop using it, or to withdraw your consent, subject to our legal obligations (for example, FICA record keeping). To do so, contact our Information Officer at <a href="mailto:info@tshusumetso.com">info@tshusumetso.com</a>. If you are unhappy with how we handle your information, you may complain to the Information Regulator at <a href="https://inforegulator.org.za" rel="noopener">inforegulator.org.za</a>.</p>
+    <p>You may ask us to confirm what personal information we hold about you, to correct or delete it, to stop using it, or to withdraw your consent, subject to our legal obligations. To do so, contact our Information Officer at <a href="mailto:info@tshusumetso.com">info@tshusumetso.com</a>. If you are unhappy with how we handle your information, you may complain to the Information Regulator at <a href="https://inforegulator.org.za" rel="noopener">inforegulator.org.za</a>.</p>
 
     <h2>Changes</h2>
     <p>We may update this policy from time to time. The date at the top shows when it was last changed.</p>

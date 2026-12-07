@@ -88,6 +88,7 @@ function site_page(array $page): string
   </div>
 </footer>
 <script src="/assets/js/nav.js?v=<?= $v ?>" defer></script>
+<script src="/assets/js/motion.js?v=<?= $v ?>" defer></script>
 <?php if (!empty($page['script'])): ?><script src="/assets/js/<?= e($page['script']) ?>.js?v=<?= $v ?>" defer></script>
 <?php endif; ?>
 </body>

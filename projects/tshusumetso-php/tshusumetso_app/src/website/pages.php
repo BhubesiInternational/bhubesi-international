@@ -3,7 +3,7 @@
 
 declare(strict_types=1);
 
-const SITE_ASSET_VERSION = '20261207';
+const SITE_ASSET_VERSION = '20261207b';
 
 /** Page metadata and the original page script each page loads. */
 function site_pages(): array

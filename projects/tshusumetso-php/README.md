@@ -45,6 +45,7 @@ tshusumetso_app/             private: never inside public_html
 - CSRF tokens on every portal form; same-origin check on website forms; strict Content-Security-Policy; sessions expire after 30 minutes idle and 12 hours in total.
 - Uploads are checked by content type, stored outside the web root under random names with a SHA-256 fingerprint, and only staff can open them. Every opening is logged.
 - Agreements are generated per client from neutral templates, with a random reference. Signing records name, capacity, email, time, IP address and browser, the exact wording signed and its SHA-256 fingerprint.
+- Retention: a client file is kept until the capital is deployed or rejected and all parties are satisfied. Staff then close the engagement and an administrator deletes the file, which removes the client's records, account and activity entries (one anonymous line records the deletion).
 - Every client sees only their own records. Each client has a data journey page (what is held, where, who can see it, every action) and can download their information as JSON.
 
 ## Run it locally
@@ -71,6 +72,5 @@ Then open http://localhost:8090 and http://localhost:8090/portal/setup. With mai
 
 - **Legal name**: confirm `legal_name` in `content/company.php` matches the CIPC certificate exactly. It appears in the agreements and the footer.
 - **Agreement wording** (`content/agreements/*.txt`): neutral templates written for this portal. Have an attorney approve them before clients sign.
-- **Retention periods**: decide how long client files, signed agreements and activity records are kept, then add them to the Privacy Policy.
 - **Email deliverability**: SPF and DKIM for tshusumetso.com, after the site is live (cPanel → Email Deliverability).
 - FAIS / FSP disclosures: none required, as confirmed by Tshusumetso.

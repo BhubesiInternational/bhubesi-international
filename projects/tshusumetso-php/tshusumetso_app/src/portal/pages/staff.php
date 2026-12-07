@@ -178,6 +178,18 @@ function page_client_file(int $id): never
                         (int) post_str('term_months', 4), (int) post_str('confidentiality_years', 3), (int) post_str('non_circumvention_months', 4));
                     flash('success', 'Agreement particulars saved.');
                     redirect($back . '#agreements');
+                case 'close':
+                    close_engagement($user, $client, post_str('outcome', 20), post_str('settled', 5) === 'yes', post_str('note', 300));
+                    flash('success', 'Engagement closed. The client has been emailed. An administrator can now delete the file.');
+                    redirect($back . '#retention');
+                case 'reopen':
+                    reopen_engagement($user, $client);
+                    flash('success', 'Engagement reopened.');
+                    redirect($back . '#retention');
+                case 'delete':
+                    delete_client_file($user, $client, post_str('confirm_name', 200));
+                    flash('success', 'The client file and everything linked to it have been deleted.');
+                    redirect('/portal/clients');
                 case 'details':
                     $name = post_str('company_name', 200);
                     if ($name === '') abort(422, 'The company name cannot be empty.');

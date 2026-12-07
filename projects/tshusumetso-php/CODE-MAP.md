@@ -22,7 +22,7 @@ Everything a person edits regularly is in `tshusumetso_app/content/` or `tshusum
 | Home | `views/website/home.php` |
 | About, Services, ESG advisory, Markets, Contact | `views/website/about.php`, `services.php`, `esg-advisory.php`, `markets.php`, `contact.php` |
 | Client onboarding form and its thank-you page | `views/website/onboarding.php`, `onboarding-received.php` |
-| Privacy Policy, Terms of Use | `views/website/privacy.php`, `terms.php` |
+| Privacy Policy (including how long records are kept), Terms of Use | `views/website/privacy.php`, `terms.php` |
 | Blocks used on several pages: process steps, sectors, FAQ, contact form | `views/website/partials/` |
 | Page titles, descriptions and addresses | `src/website/pages.php` (`site_pages`) |
 | Header, footer and `<head>` | `src/website/layout.php` |
@@ -45,6 +45,7 @@ Everything a person edits regularly is in `tshusumetso_app/content/` or `tshusum
 | Document types allowed and file size limits | `src/portal/documents.php` |
 | The eight project checkpoints and application stages | `src/portal/clients.php` |
 | Credit committee release and decisions | `src/portal/committee.php` |
+| Closing an engagement and deleting a client file (retention) | `src/portal/retention.php`, the *Close and delete* card in `views/portal/staff/client-file.php` |
 | Portal menu, header and footer | `src/portal/layout.php` |
 
 ## Look and feel
@@ -54,6 +55,10 @@ Everything a person edits regularly is in `tshusumetso_app/content/` or `tshusum
 | Website colours, fonts, spacing | `public_html/assets/css/site.css` (colours are the variables at the top) |
 | Portal colours and layout | `public_html/assets/css/portal.css` |
 | Logo, photographs | `public_html/assets/img/` |
+| Fade-in on scroll, header shadow, ticker, count-up (every page) | `public_html/assets/js/motion.js` |
+| Home page map of Africa and markets strip; enquiry form | `public_html/assets/js/main.js` |
+| Markets page figures, headlines and ticker | `public_html/assets/js/markets.js` |
+| ESG news list, filters and ticker | `public_html/assets/js/esg.js` |
 
 After changing a CSS or JavaScript file, raise `SITE_ASSET_VERSION` in `src/website/pages.php` (or `PORTAL_ASSET_VERSION` in `src/portal/layout.php`) so browsers fetch the new file.
 

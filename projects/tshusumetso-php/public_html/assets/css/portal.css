@@ -246,7 +246,7 @@ details.p-card>summary.p-h2{margin:0;list-style-position:inside}
 .p-signature-text{font-family:'Brush Script MT','Segoe Script',cursive;font-size:22px}
 
 /* Data journey map */
-.jm-map{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:var(--card);border:1px solid var(--line)}
+.jm-map{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;background:var(--card);border:1px solid var(--line)}
 .jm-map li{display:flex;flex-direction:column;gap:10px;padding:18px 16px;border-right:1px solid var(--line);border-top:3px solid var(--line-2)}
 .jm-map li:last-child{border-right:0}
 .jm-map li.jm-done{border-top-color:var(--teal)}
@@ -269,7 +269,7 @@ details.p-card>summary.p-h2{margin:0;list-style-position:inside}
 .jm-kind-reviewed,.jm-kind-account{background:#EEF5F3;color:var(--teal-2)}
 .jm-kind-decision{background:var(--good-bg);color:var(--good)}
 .jm-kind-deleted,.jm-kind-shared{background:var(--bad-bg);color:var(--bad)}
-@media (max-width:1100px){.jm-map{grid-template-columns:repeat(3,minmax(0,1fr))}.jm-map li:nth-child(3n){border-right:0}}
+@media (max-width:1100px){.jm-map{grid-template-columns:repeat(2,minmax(0,1fr))}.jm-map li:nth-child(2n){border-right:0}.jm-map li{border-bottom:1px solid var(--line)}}
 @media (max-width:640px){.jm-map{grid-template-columns:1fr}.jm-map li{border-right:0;flex-direction:row;align-items:flex-start}.jm-log li{grid-template-columns:1fr}.ag-doc{padding:22px 18px}}
 
 /* Security */

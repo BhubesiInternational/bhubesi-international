@@ -3,7 +3,7 @@
 
 declare(strict_types=1);
 
-const PORTAL_ASSET_VERSION = '20261207';
+const PORTAL_ASSET_VERSION = '20261207b';
 
 /** Navigation for each role: [path, label, key]. */
 function portal_nav(array $user): array

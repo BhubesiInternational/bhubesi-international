@@ -115,10 +115,12 @@ If a page shows "Something went wrong", look in `tshusumetso_app/storage/logs/ph
 | Record the committee's decision | Portal → Credit committee |
 | Who did what, when | Portal → Activity log (administrators) |
 | Someone lost their phone | Team → *Reset 2FA* |
+| Capital deployed or rejected, and all parties satisfied | Client file → *Close and delete* → *Close the engagement* (the client is emailed and can download their information) |
+| Delete a closed client file | Client file → *Close and delete* → type the company name → *Delete the file permanently* (administrators only; cannot be undone). First download any signed agreement whose confidentiality period is still running. |
 
 ## Backups
 
-cPanel → **Backup** → download a **MySQL database backup** and a **home directory backup** at least weekly. Client documents are in `tshusumetso_app/storage/uploads` until release to the committee.
+cPanel → **Backup** → download a **MySQL database backup** and a **home directory backup** at least weekly. Client documents are in `tshusumetso_app/storage/uploads` until release to the committee. A deleted client file still exists in older backups, so keep backups only as long as you need them (for example, the last four weekly ones).
 
 ## Updating the site later
 

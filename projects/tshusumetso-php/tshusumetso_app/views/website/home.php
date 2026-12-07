@@ -20,6 +20,7 @@
       </figure>
     </div>
   </div>
+  <div class="ticker" id="home-ticker" hidden aria-label="Market indicators"><div class="wrap ticker-in"><a class="ticker-label" href="/markets"><i class="live-dot" aria-hidden="true"></i>Markets</a><div class="ticker-win"><div class="ticker-track"></div></div></div></div>
 
   <section id="services">
     <div class="wrap">
@@ -39,7 +40,10 @@
   </section>
 
   <div class="statement">
-    <div class="wrap"><p>Unlocking Africa's Potential with <b>Capital Confidence.</b></p></div>
+    <div class="wrap statement-in">
+      <div class="statement-copy"><p>Unlocking Africa's Potential with <b>Capital Confidence.</b></p><span class="statement-note">From Johannesburg, to projects across the continent.</span></div>
+      <canvas class="africa-map" id="africa-map" role="img" aria-label="Map of Africa with lines from Johannesburg to cities across the continent"></canvas>
+    </div>
   </div>
 
   <section id="clients">

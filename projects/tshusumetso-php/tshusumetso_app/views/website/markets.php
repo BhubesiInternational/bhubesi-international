@@ -2,9 +2,10 @@
     <div class="sec-head"><p class="eyebrow">Markets</p><h1>Market indicators and headlines.</h1>
     <p>Reference exchange rates, precious metal prices and business headlines from publishers we follow, gathered in one place for clients and partners. Figures refresh automatically through the day.</p></div>
   </div></section>
+  <div class="ticker" id="mk-ticker" hidden aria-label="Latest headlines"><div class="wrap ticker-in"><a class="ticker-label" href="#mk-news"><i class="live-dot" aria-hidden="true"></i>Live</a><div class="ticker-win"><div class="ticker-track"></div></div></div></div>
 
   <section><div class="wrap">
-    <div class="news-head"><h2>Indicators</h2><p class="news-status" id="mk-status" role="status" aria-live="polite">Loading the latest figures…</p></div>
+    <div class="news-head"><h2>Indicators</h2><p class="news-status"><i class="live-dot" aria-hidden="true"></i><span id="mk-status" role="status" aria-live="polite">Loading the latest figures…</span></p></div>
     <div class="mk-table-wrap">
       <table class="mk-table" id="mk-fx">
         <caption class="sr">Rand exchange rates</caption>

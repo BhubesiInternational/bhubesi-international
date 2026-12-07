@@ -20,6 +20,7 @@ function data_journey_stages(array $b, ?array $request): array
         ['Verification', 'A credit analyst checks each document.', $c['submitted_for_verification_at'], in_array($c['stage'], ['committee', 'approved', 'declined'], true)],
         ['Credit committee', 'The verified pack goes to the committee and the uploaded files are deleted from the portal.', $sub['submitted_at'] ?? null, (bool) $sub],
         ['Decision', 'The committee records its outcome.', $sub['decided_at'] ?? null, in_array($c['stage'], ['approved', 'declined'], true)],
+        ['Closed and deleted', 'Once the capital is deployed or rejected and all parties are satisfied, the engagement is closed and this file is deleted from the portal.', $c['closed_at'] ?? null, !empty($c['closed_at'])],
     ];
     $current = false;
     $out = [];
@@ -39,14 +40,14 @@ function data_journey_holdings(array $b, ?array $request): array
     $sub = $b['submission'];
     $rows = [];
     if ($request) {
-        $rows[] = ['Website onboarding form', 'Reference ' . $request['reference'] . ', received ' . fmt_date($request['created_at']), 'Portal database', 'Tshusumetso staff', 'Kept with your client file'];
+        $rows[] = ['Website onboarding form', 'Reference ' . $request['reference'] . ', received ' . fmt_date($request['created_at']), 'Portal database', 'Tshusumetso staff', 'Deleted when the engagement closes'];
     }
     $pack = $b['onboarding'];
     $rows[] = ['Company profile and onboarding pack', $pack ? (($pack['status'] === 'submitted' ? 'Submitted ' . fmt_date($pack['submitted_at']) : 'Draft') . ', last changed ' . fmt_date($pack['updated_at'])) : 'Not started',
-        'Portal database', 'You and Tshusumetso staff', $c['stage'] === 'onboarding' ? 'You can change it until you submit for verification' : 'Kept with your client file'];
+        'Portal database', 'You and Tshusumetso staff', $c['stage'] === 'onboarding' ? 'You can change it until you submit for verification' : 'Deleted when the engagement closes'];
     foreach ($b['agreements'] as $a) {
         $rows[] = [AGREEMENTS[$a['agreement_type']]['title'], $a['reference'] . ($a['status'] === 'signed' ? ', signed ' . fmt_date($a['signed_at']) . ' with your name, capacity, email, IP address and browser' : ', not yet signed'),
-            'Portal database, with a fingerprint of the signed text', 'You and Tshusumetso staff', 'Kept as the record of the agreement'];
+            'Portal database, with a fingerprint of the signed text', 'You and Tshusumetso staff', 'Kept as the record of the agreement until the engagement closes, then deleted'];
     }
     if ($docs) {
         $rows[] = ['Uploaded documents', count($docs) . ' file' . (count($docs) === 1 ? '' : 's') . ' held now', 'Private storage outside the public website, under random file names', 'Tshusumetso staff only; every opening is logged', 'Deleted from the portal when your pack is released to the credit committee'];
@@ -56,9 +57,9 @@ function data_journey_holdings(array $b, ?array $request): array
         $rows[] = ['Uploaded documents', 'None uploaded yet', 'Private storage outside the public website, under random file names', 'Tshusumetso staff only; every opening is logged', 'Deleted from the portal when your pack is released to the credit committee'];
     }
     if ($sub) {
-        $rows[] = ['Credit committee submission', $sub['reference'] . ', ' . (DECISION_LABELS[$sub['status']] ?? $sub['status']), 'Portal database', 'Tshusumetso staff; you see the status', 'Kept with your client file'];
+        $rows[] = ['Credit committee submission', $sub['reference'] . ', ' . (DECISION_LABELS[$sub['status']] ?? $sub['status']), 'Portal database', 'Tshusumetso staff; you see the status', 'Deleted when the engagement closes'];
     }
-    $rows[] = ['Your portal account and activity record', 'Sign-in email, name, and ' . (int) db_value('SELECT COUNT(*) FROM activity WHERE client_id = ?', [$c['id']]) . ' recorded actions on this file', 'Portal database', 'You see the actions on your file; administrators see the full log', 'Kept as the audit trail of your file'];
+    $rows[] = ['Your portal account and activity record', 'Sign-in email, name, and ' . (int) db_value('SELECT COUNT(*) FROM activity WHERE client_id = ?', [$c['id']]) . ' recorded actions on this file', 'Portal database', 'You see the actions on your file; administrators see the full log', 'Kept as the audit trail of your file until the engagement closes, then deleted'];
     return $rows;
 }
 
@@ -71,7 +72,7 @@ function data_journey_events(int $clientId, ?array $request): array
         'Sent the portal invitation' => 'Account', 'Verified' => 'Reviewed', 'Raised a query' => 'Reviewed', 'Returned a document' => 'Reviewed',
         'Updated a checkpoint' => 'Reviewed', 'Set the particulars' => 'Reviewed', 'Updated the client details' => 'Reviewed',
         'Opened a document' => 'Accessed', 'Removed a document' => 'Deleted', 'Released the pack' => 'Shared and deleted',
-        'Recorded a committee decision' => 'Decision',
+        'Recorded a committee decision' => 'Decision', 'Closed the engagement' => 'Decision', 'Reopened' => 'Reviewed',
     ];
     $events = [];
     if ($request) {
@@ -115,7 +116,7 @@ function data_journey_export(int $clientId): array
     return [
         'exported_at' => date('c'),
         'exported_by' => COMPANY['legal_name'] . ' client portal',
-        'client_file' => array_intersect_key($c, array_flip(['company_name', 'registration_number', 'client_user_email', 'signatory_name', 'signatory_email', 'signatory_capacity', 'stage', 'gates', 'created_at', 'submitted_for_verification_at'])),
+        'client_file' => array_intersect_key($c, array_flip(['company_name', 'registration_number', 'client_user_email', 'signatory_name', 'signatory_email', 'signatory_capacity', 'stage', 'gates', 'created_at', 'submitted_for_verification_at', 'closed_at', 'closed_outcome'])),
         'portal_account' => $user,
         'website_onboarding_form' => $request,
         'onboarding_pack' => $b['onboarding'] ? ['status' => $b['onboarding']['status'], 'submitted_at' => $b['onboarding']['submitted_at'], 'data' => $b['onboarding']['data']] : null,

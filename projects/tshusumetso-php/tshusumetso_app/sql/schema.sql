@@ -61,6 +61,9 @@ CREATE TABLE IF NOT EXISTS clients (
   self_registered TINYINT(1) NOT NULL DEFAULT 0,
   onboarding_request_id INT UNSIGNED NULL,
   submitted_for_verification_at DATETIME NULL,
+  closed_at DATETIME NULL,          -- engagement closed: capital deployed or rejected and all parties satisfied
+  closed_outcome VARCHAR(20) NULL,   -- deployed, rejected or withdrawn (CLOSE_OUTCOMES)
+  closed_by_email VARCHAR(160) NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   UNIQUE KEY clients_user (client_user_email),

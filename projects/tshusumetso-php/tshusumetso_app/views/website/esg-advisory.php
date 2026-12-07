@@ -3,6 +3,7 @@
     <p>We support financial institutions, project developers and corporates in aligning with the Equator Principles (EP) and broader sustainable finance frameworks. Our expertise helps organisations navigate and apply environmental and social risk management standards at the transaction level and across portfolios.</p></div>
     <div class="cta-row"><a class="btn btn-primary" href="#esg-services">Our ESG services</a><a class="btn btn-ghost" href="#news">ESG and sustainable finance news</a></div>
   </div></section>
+  <div class="ticker" id="esg-ticker" hidden aria-label="Latest ESG headlines"><div class="wrap ticker-in"><a class="ticker-label" href="#news"><i class="live-dot" aria-hidden="true"></i>ESG news</a><div class="ticker-win"><div class="ticker-track"></div></div></div></div>
 
   <section id="news" class="alt" aria-labelledby="news-h"><div class="wrap">
     <div class="sec-head"><p class="eyebrow">Reading list</p><h2 id="news-h">ESG and sustainable finance news</h2><p>Recent headlines from specialist publishers, grouped by theme. Each headline links to the publisher&rsquo;s own site.</p></div>
@@ -17,7 +18,7 @@
           <button type="button" data-lens="social" aria-pressed="false">Social<b data-count="social"></b></button>
           <button type="button" data-lens="africa" aria-pressed="false">Africa<b data-count="africa"></b></button>
         </div>
-        <p class="news-status" id="esg-status" role="status" aria-live="polite">Loading headlines…</p>
+        <p class="news-status"><i class="live-dot" aria-hidden="true"></i><span id="esg-status" role="status" aria-live="polite">Loading headlines…</span></p>
         <ul class="news" id="esg-news"></ul>
         <p class="news-more" id="esg-more-wrap" hidden><button class="btn btn-ghost" type="button" id="esg-more">Show more headlines</button></p>
       </div>
