@@ -7,7 +7,7 @@ $submitted = ($onboarding['status'] ?? '') === 'submitted';
 
 <section id="agreements" class="p-section">
   <h2 class="p-h2">Agreements</h2>
-  <?= view('portal/partials/agreements', ['agreements' => $agreements, 'client' => $client, 'user' => $user, 'step' => $step]) ?>
+  <?= view('portal/partials/agreements', ['agreements' => $agreements, 'client' => $client, 'user' => $user, 'step' => $step, 'data' => $data]) ?>
 </section>
 
 <section class="p-section" id="pack">

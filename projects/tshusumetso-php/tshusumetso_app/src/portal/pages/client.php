@@ -33,9 +33,9 @@ function page_client_onboarding(): never
         $action = post_str('action', 20) ?: (post_str('goto', 20) !== '' ? 'goto' : 'save');
         if ($action === 'sign') {
             attempt(function () use ($user, $client) {
-                sign_agreement($user, $client, post_str('agreement_type', 40), post_str('signatory_name', 160), post_str('signatory_capacity', 160), post_str('signature', 160));
+                sign_agreement($user, $client, post_str('agreement_type', 40), post_str('signatory_name', 160), post_str('signatory_capacity', 160), post_str('signature', 160), post_str('accept', 5) === 'yes');
                 flash('success', 'Agreement signed.');
-            }, '/portal/onboarding?step=' . $step . '#agreements');
+            }, '/portal/onboarding?step=' . $step . '&sign=' . rawurlencode(post_str('agreement_type', 40)) . '#agreements');
         }
         $postStep = post_str('step', 20);
         if (!isset($steps[$postStep])) $postStep = 'company';
@@ -127,4 +127,27 @@ function page_client_submission(): never
 {
     [$user, $b] = client_context();
     portal_page('Submission', 'submission', $user, view('portal/client/submission', ['user' => $user] + $b));
+}
+
+/** The client's own copy of one agreement, ready to read or print. */
+function page_client_agreement(string $type): never
+{
+    [$user, $b] = client_context();
+    $agreement = find_agreement((int) $b['client']['id'], $type);
+    portal_page(AGREEMENTS[$type]['title'], 'onboarding', $user, view('portal/agreement-document', [
+        'agreement' => $agreement,
+        'client' => $b['client'],
+        'text' => render_agreement($agreement, $b['client'], $b['onboarding']['data'] ?? null),
+        'back' => '/portal/onboarding#agreements',
+    ]));
+}
+
+/** The client's own data journey map, and a download of everything held about their file. */
+function page_client_journey(bool $export = false): never
+{
+    [$user, $b] = client_context();
+    if ($export) send_data_export($user, (int) $b['client']['id']);
+    portal_page('My data journey', 'journey', $user, view('portal/journey', data_journey((int) $b['client']['id']) + [
+        'user' => $user, 'exportUrl' => '/portal/journey/export',
+    ]));
 }

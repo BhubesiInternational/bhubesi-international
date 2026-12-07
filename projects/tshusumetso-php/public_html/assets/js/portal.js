@@ -22,6 +22,9 @@
     if (el && !window.confirm(el.getAttribute('data-confirm'))) event.preventDefault();
   });
 
+  // Print buttons
+  each('[data-print]', function (btn) { btn.addEventListener('click', function () { window.print(); }); });
+
   // Committee: confirm a final decision
   each('[data-confirm-final]', function (btn) {
     btn.addEventListener('click', function (event) {

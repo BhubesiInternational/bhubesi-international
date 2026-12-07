@@ -26,6 +26,7 @@ function portal_dispatch(string $path): never
         '/portal/documents' => 'page_client_documents',
         '/portal/gates' => 'page_client_gates',
         '/portal/submission' => 'page_client_submission',
+        '/portal/journey' => 'page_client_journey',
         '/portal/inbox' => 'page_inbox',
         '/portal/clients' => 'page_clients',
         '/portal/verification' => 'page_verification',
@@ -35,7 +36,11 @@ function portal_dispatch(string $path): never
     ];
     if (isset($routes[$path])) $routes[$path]();
 
+    if (preg_match('#^/portal/agreements/(mutual_nda|non_circumvention)$#', $path, $m)) page_client_agreement($m[1]);
+    if ($path === '/portal/journey/export') page_client_journey(true);
     if (preg_match('#^/portal/clients/(\d+)$#', $path, $m)) page_client_file((int) $m[1]);
+    if (preg_match('#^/portal/clients/(\d+)/journey(/export)?$#', $path, $m)) page_staff_journey((int) $m[1], !empty($m[2]));
+    if (preg_match('#^/portal/clients/(\d+)/agreements/(mutual_nda|non_circumvention)$#', $path, $m)) page_staff_agreement((int) $m[1], $m[2]);
     if (preg_match('#^/portal/files/(\d+)$#', $path, $m)) page_document_file((int) $m[1]);
     if (preg_match('#^/portal/inbox/(enquiry|request)/(\d+)$#', $path, $m)) page_inbox_item($m[1], (int) $m[2]);
 

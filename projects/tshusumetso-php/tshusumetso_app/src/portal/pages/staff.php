@@ -173,6 +173,11 @@ function page_client_file(int $id): never
                     log_activity($id, $user, 'Sent the portal invitation again', $client['client_user_email']);
                     flash('success', 'Invitation sent again.');
                     break;
+                case 'particulars':
+                    update_agreement_particulars($user, $client, post_str('agreement_type', 40), post_str('purpose', 600),
+                        (int) post_str('term_months', 4), (int) post_str('confidentiality_years', 3), (int) post_str('non_circumvention_months', 4));
+                    flash('success', 'Agreement particulars saved.');
+                    redirect($back . '#agreements');
                 case 'details':
                     $name = post_str('company_name', 200);
                     if ($name === '') abort(422, 'The company name cannot be empty.');
@@ -227,4 +232,30 @@ function page_committee(): never
         AND NOT EXISTS (SELECT 1 FROM documents d WHERE d.client_id = c.id AND d.status <> 'verified')
         AND EXISTS (SELECT 1 FROM documents d WHERE d.client_id = c.id)");
     portal_page('Credit committee', 'committee', $user, view('portal/staff/committee', ['rows' => $rows, 'open' => $open, 'ready' => $ready]));
+}
+
+/** A client's agreement as staff see it, with the signing evidence. */
+function page_staff_agreement(int $clientId, string $type): never
+{
+    $user = require_staff_user();
+    $b = client_bundle($clientId, false);
+    $agreement = find_agreement($clientId, $type);
+    portal_page(AGREEMENTS[$type]['title'], 'clients', $user, view('portal/agreement-document', [
+        'agreement' => $agreement,
+        'client' => $b['client'],
+        'text' => render_agreement($agreement, $b['client'], $b['onboarding']['data'] ?? null),
+        'back' => '/portal/clients/' . $clientId . '#agreements',
+        'staff' => true,
+    ]));
+}
+
+/** A client's data journey as staff see it. */
+function page_staff_journey(int $clientId, bool $export = false): never
+{
+    $user = require_staff_user();
+    if ($export) send_data_export($user, $clientId);
+    $j = data_journey($clientId);
+    portal_page('Data journey: ' . $j['client']['company_name'], 'clients', $user, view('portal/journey', $j + [
+        'user' => $user, 'exportUrl' => '/portal/clients/' . $clientId . '/journey/export', 'back' => '/portal/clients/' . $clientId,
+    ]));
 }

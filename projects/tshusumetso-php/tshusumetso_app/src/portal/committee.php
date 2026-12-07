@@ -52,10 +52,7 @@ function review_document(array $user, array $doc, string $status, string $notes)
 
 function next_committee_reference(): string
 {
-    $year = date('Y');
-    $last = (string) db_value('SELECT reference FROM credit_submissions WHERE reference LIKE ? ORDER BY id DESC LIMIT 1', ["TFS-CC-{$year}-%"]);
-    $n = $last ? (int) substr($last, -4) + 1 : 1;
-    return sprintf('TFS-CC-%s-%04d', $year, $n);
+    return unique_reference('CC', 'credit_submissions');
 }
 
 /**

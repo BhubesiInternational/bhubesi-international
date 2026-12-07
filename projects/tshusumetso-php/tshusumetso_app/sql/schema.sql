@@ -80,16 +80,20 @@ CREATE TABLE IF NOT EXISTS onboarding (
   CONSTRAINT onboarding_client_fk FOREIGN KEY (client_id) REFERENCES clients (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Mutual NDA and non-circumvention agreement, signed electronically by the client.
+-- Each client's own mutual NDA and non-circumvention agreement, signed electronically. Wording: content/agreements/.
 CREATE TABLE IF NOT EXISTS agreements (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   client_id INT UNSIGNED NOT NULL,
   agreement_type ENUM('mutual_nda','non_circumvention') NOT NULL,
+  reference VARCHAR(40) NOT NULL,    -- random and unique to this client's agreement, e.g. NDA-2026-7K4QM2XD
   status ENUM('pending','signed') NOT NULL DEFAULT 'pending',
+  purpose VARCHAR(600) NOT NULL DEFAULT '',  -- this client's engagement, set by staff
   term_months INT UNSIGNED NOT NULL DEFAULT 36,
   confidentiality_years INT UNSIGNED NOT NULL DEFAULT 5,
   non_circumvention_months INT UNSIGNED NOT NULL DEFAULT 0,
-  terms_text TEXT NULL,              -- the wording the client signed, kept with the signature
+  terms_text MEDIUMTEXT NULL,        -- the exact wording the client signed, with this client's details filled in
+  terms_sha256 CHAR(64) NOT NULL DEFAULT '',  -- fingerprint of terms_text
+  template_version VARCHAR(20) NOT NULL DEFAULT '',  -- which version of content/agreements/*.txt was used
   signatory_name VARCHAR(200) NOT NULL DEFAULT '',
   signatory_capacity VARCHAR(200) NOT NULL DEFAULT '',
   signatory_email VARCHAR(160) NOT NULL DEFAULT '',
@@ -99,7 +103,9 @@ CREATE TABLE IF NOT EXISTS agreements (
   signer_ip VARCHAR(45) NOT NULL DEFAULT '',
   signer_user_agent VARCHAR(300) NOT NULL DEFAULT '',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   UNIQUE KEY agreements_client_type (client_id, agreement_type),
+  UNIQUE KEY agreements_reference (reference),
   CONSTRAINT agreements_client_fk FOREIGN KEY (client_id) REFERENCES clients (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -130,7 +136,7 @@ CREATE TABLE IF NOT EXISTS documents (
 CREATE TABLE IF NOT EXISTS credit_submissions (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   client_id INT UNSIGNED NOT NULL,
-  reference VARCHAR(40) NOT NULL,
+  reference VARCHAR(40) NOT NULL,     -- random, e.g. CC-2026-7K4QM2XD: reveals nothing about other clients
   company_name VARCHAR(200) NOT NULL,
   submitted_by_email VARCHAR(160) NOT NULL DEFAULT '',
   submitted_at DATETIME NOT NULL,

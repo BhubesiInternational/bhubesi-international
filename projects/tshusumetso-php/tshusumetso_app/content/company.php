@@ -6,6 +6,8 @@ declare(strict_types=1);
 
 const COMPANY = [
     'name' => 'Tshusumetso',
+    // The registered name exactly as on the CIPC certificate. It appears in the agreements clients sign.
+    'legal_name' => 'Tshusumetso (Pty) Ltd',
     'tagline' => "Unlocking Africa's Potential",
     'registration' => '2024/704201/07',
     'email' => 'info@tshusumetso.com',

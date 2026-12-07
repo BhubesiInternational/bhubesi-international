@@ -1,6 +1,6 @@
 <?php $s = $stats; $stage = $client['stage']; $cid = (int) $client['id'];
 $canReview = in_array($stage, ['onboarding', 'verification'], true); ?>
-<p><a href="/portal/clients">← All clients</a></p>
+<p><a href="/portal/clients">← All clients</a> · <a href="/portal/clients/<?= (int) $client['id'] ?>/journey">Data journey</a></p>
 <div class="p-file-head">
   <?= stage_pill($stage) ?>
   <span><?= e($client['client_user_email']) ?> · <?= $portalUser ? (['active' => 'joined the portal', 'invited' => 'invitation sent, not yet joined', 'disabled' => 'access switched off'][$portalUser['status']]) : 'no portal login' ?><?= $portalUser && $portalUser['last_login_at'] ? ' · last sign-in ' . e(fmt_date($portalUser['last_login_at'], true)) : '' ?></span>
@@ -59,8 +59,8 @@ $canReview = in_array($stage, ['onboarding', 'verification'], true); ?>
   <?php endif; ?>
 </section>
 
-<section class="p-section"><h2 class="p-h2">Agreements</h2>
-  <?= view('portal/partials/agreements', ['agreements' => $agreements, 'client' => $client, 'user' => $user]) ?>
+<section class="p-section" id="agreements"><h2 class="p-h2">Agreements</h2>
+  <?= view('portal/partials/agreements', ['agreements' => $agreements, 'client' => $client, 'user' => $user, 'data' => $onboarding['data'] ?? null]) ?>
 </section>
 
 <section class="p-section"><h2 class="p-h2">Onboarding pack <?= $onboarding ? ($s['onboardingSubmitted'] ? pill('Submitted ' . fmt_date($onboarding['submitted_at']), 'good') : pill('Draft', 'neutral')) : '' ?></h2>

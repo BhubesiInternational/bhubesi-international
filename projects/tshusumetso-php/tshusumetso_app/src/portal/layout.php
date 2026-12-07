@@ -15,6 +15,7 @@ function portal_nav(array $user): array
             ['/portal/documents', 'Documents', 'documents'],
             ['/portal/gates', 'Checkpoints', 'gates'],
             ['/portal/submission', 'Submission', 'submission'],
+            ['/portal/journey', 'My data journey', 'journey'],
         ];
     }
     $nav = [

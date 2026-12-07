@@ -1,0 +1,40 @@
+NON-CIRCUMVENTION AGREEMENT
+
+Reference: {{reference}}
+
+This agreement is entered into between:
+
+{{provider_name}}, registration number {{provider_registration}}, of {{provider_address}} ("Tshusumetso"); and
+
+{{client_name}}, registration number {{client_registration}}, of {{client_address}} ("the Client"),
+
+each a "Party" and together "the Parties".
+
+1. Purpose
+The Parties are working together for the following purpose: {{purpose}} ("the Purpose"). In the course of the Purpose, each Party may introduce the other to funders, investors, financial institutions, advisers, government bodies, partners or other persons.
+
+2. Introduced Parties
+An "Introduced Party" is any person or organisation that one Party (the "Introducing Party") introduces to the other, or whose identity it discloses to the other, in connection with the Purpose, and that the Introducing Party identifies in writing (including by email or through the Tshusumetso client portal). It does not include a person with whom the other Party can show it already had an active relationship on the same subject before the introduction.
+
+3. Undertaking not to circumvent
+For {{non_circumvention_months}} months from the date of each introduction, the other Party will not, without the Introducing Party's prior written consent:
+(a) contact, negotiate or deal with an Introduced Party, directly or indirectly, in relation to the Purpose or any transaction arising from it, other than through or with the Introducing Party;
+(b) enter into any transaction with an Introduced Party in relation to the Purpose that bypasses the Introducing Party; or
+(c) use information about an Introduced Party to avoid any fee, commission or other benefit due to the Introducing Party.
+
+4. Consequences of circumvention
+If a Party breaches clause 3, it will pay the Introducing Party the fee or benefit the Introducing Party would reasonably have earned had the transaction proceeded through it, without affecting any other remedy, including an interdict.
+
+5. Confidentiality
+The identity of Introduced Parties and the terms of any proposed transaction are confidential and are protected as Confidential Information under the mutual non-disclosure agreement between the Parties.
+
+6. Term
+This agreement starts on the date it is signed and continues for {{term_months}} months. Clause 3 continues to apply to each introduction made during the term for the full period stated in it.
+
+7. General
+(a) This agreement is governed by the laws of the Republic of South Africa, and the Parties submit to the jurisdiction of the South African courts.
+(b) This agreement is the entire agreement between the Parties on its subject. A change is valid only if in writing and signed by both Parties.
+(c) If any provision is unenforceable, the rest of this agreement remains in force.
+
+8. Electronic signature
+The Client signs this agreement electronically, as recorded below. The Parties agree that this electronic signature, together with the record of its time, the signatory's email address, IP address and browser, is a valid signature under the Electronic Communications and Transactions Act, 2002, and is binding on the Client. Tshusumetso is bound by this agreement from the moment the Client signs it.

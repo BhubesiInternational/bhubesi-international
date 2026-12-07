@@ -6,7 +6,7 @@
     <?= csrf_field() ?>
     <label class="p-field"><span>Setup key</span><input type="password" name="setup_key" required autocomplete="off"><small>The setup_key value from tshusumetso_app/config.php.</small></label>
     <label class="p-field"><span>Full name</span><input name="full_name" value="<?= e($old['full_name']) ?>" autocomplete="name" required></label>
-    <label class="p-field"><span>Email</span><input type="email" name="email" value="<?= e($old['email']) ?>" autocomplete="username" required></label>
+    <label class="p-field"><span>Email</span><input type="email" name="email" value="<?= e($old['email'] ?: COMPANY['email']) ?>" autocomplete="username" required></label>
     <label class="p-field"><span>Password</span><input type="password" name="password" autocomplete="new-password" required minlength="10"><small>At least 10 characters.</small></label>
     <button class="p-btn p-btn-block" type="submit">Create the administrator</button>
   </form>

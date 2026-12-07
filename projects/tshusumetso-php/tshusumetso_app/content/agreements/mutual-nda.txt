@@ -1,0 +1,57 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+
+Reference: {{reference}}
+
+This agreement is entered into between:
+
+{{provider_name}}, registration number {{provider_registration}}, of {{provider_address}} ("Tshusumetso"); and
+
+{{client_name}}, registration number {{client_registration}}, of {{client_address}} ("the Client"),
+
+each a "Party" and together "the Parties".
+
+1. Purpose
+The Parties wish to exchange information for the following purpose only: {{purpose}} ("the Purpose").
+
+2. Confidential Information
+"Confidential Information" means all information, in any form, that one Party (the "Disclosing Party") gives to the other (the "Receiving Party") in connection with the Purpose, including financial, commercial, technical, legal and personal information, project documents, financial models, the identity of funders, investors, partners and counterparties, and the existence and terms of the discussions between the Parties.
+
+3. Obligations of the Receiving Party
+The Receiving Party will:
+(a) keep the Confidential Information confidential and protect it with at least the care it uses for its own confidential information, and never less than reasonable care;
+(b) use the Confidential Information only for the Purpose;
+(c) disclose it only to its directors, employees and professional advisers who need to know it for the Purpose and who are bound by confidentiality obligations no less strict than these, and remain responsible for their compliance; and
+(d) not copy or reproduce it except as reasonably necessary for the Purpose.
+
+4. Exclusions
+These obligations do not apply to information that the Receiving Party can show:
+(a) is or becomes publicly available other than through a breach of this agreement;
+(b) was lawfully known to it before disclosure, free of any duty of confidentiality;
+(c) is lawfully received from a third party who is free to disclose it; or
+(d) is independently developed without use of the Confidential Information.
+
+5. Disclosure required by law
+If the Receiving Party is required by law, regulation or a court or regulatory authority to disclose Confidential Information, it may do so to the extent required, after giving the Disclosing Party prompt written notice where lawful, so that the Disclosing Party may seek protection.
+
+6. Personal information
+Each Party will process any personal information it receives under this agreement in accordance with the Protection of Personal Information Act, 2013, only for the Purpose, and with appropriate technical and organisational safeguards.
+
+7. Return and destruction
+On written request, or when the Purpose ends, the Receiving Party will return or destroy the Confidential Information, except copies it must keep by law or that are held in routine back-ups, which remain subject to this agreement.
+
+8. No licence and no obligation to transact
+Confidential Information remains the property of the Disclosing Party. Nothing in this agreement grants any licence or right in it, or obliges either Party to enter into any further agreement or transaction.
+
+9. Term
+This agreement starts on the date it is signed and continues for {{term_months}} months. The obligations of confidentiality continue for {{confidentiality_years}} years after this agreement ends.
+
+10. Remedies
+A breach of this agreement may cause harm for which damages alone are not an adequate remedy. The Disclosing Party may seek an interdict or other urgent relief, in addition to any other remedy available to it.
+
+11. General
+(a) This agreement is governed by the laws of the Republic of South Africa, and the Parties submit to the jurisdiction of the South African courts.
+(b) This agreement is the entire agreement between the Parties on its subject. A change is valid only if in writing and signed by both Parties.
+(c) If any provision is unenforceable, the rest of this agreement remains in force.
+
+12. Electronic signature
+The Client signs this agreement electronically, as recorded below. The Parties agree that this electronic signature, together with the record of its time, the signatory's email address, IP address and browser, is a valid signature under the Electronic Communications and Transactions Act, 2002, and is binding on the Client. Tshusumetso is bound by this agreement from the moment the Client signs it.
