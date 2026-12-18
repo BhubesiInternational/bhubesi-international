@@ -1,0 +1,9 @@
+*
+!.gitignore
+!.htaccess
+!private/
+!logs/
+private/*
+!private/.gitkeep
+logs/*
+!logs/.gitkeep

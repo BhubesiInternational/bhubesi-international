@@ -1,0 +1,1 @@
+<section class="page-hero"><div class="wrap"><h1>Please <span>try again</span></h1><p class="lede">This form was open for too long, or it was sent from another tab, so we did not save it. Go back, refresh the page and send it again. Nothing was lost on our side.</p><div class="cta-row"><button type="button" class="btn" data-back>Go back</button></div></div></section>

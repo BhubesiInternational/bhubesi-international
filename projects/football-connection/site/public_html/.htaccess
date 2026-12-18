@@ -1,0 +1,45 @@
+# Football Connection · web server rules (Apache or LiteSpeed)
+Options -Indexes
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Always use https and the bare domain
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # Never serve the application folder if it was uploaded here by mistake
+  RewriteRule ^fc-app(/|$) - [F,L]
+  RewriteRule (^|/)\. - [F,L]
+
+  # Real files (assets, media) are served directly; everything else goes to index.php
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^(assets|media)/ - [L]
+  RewriteRule ^(robots\.txt|favicon\.ico)$ - [L]
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Old folders from v4 and v5: never serve their PHP or data if they are still on the server
+<FilesMatch "\.(sqlite|sqlite3|db|log|sql|ini|json\.tmp|bak)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  <FilesMatch "\.(css|js|jpg|jpeg|png|webp|svg|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.mp4$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4
+  AddType image/webp .webp
+</IfModule>

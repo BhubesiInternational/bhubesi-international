@@ -1,0 +1,1 @@
+<section class="page-hero"><div class="wrap"><h1>Something went <span>wrong</span></h1><p class="lede"><?= h($msg ?: 'We hit a problem loading this page. It has been logged and we will look into it. Please try again in a moment.') ?></p><div class="cta-row"><a class="btn" href="/">Home</a><a class="btn ghost" href="/contact">Contact us</a></div></div></section>

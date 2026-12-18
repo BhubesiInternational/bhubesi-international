@@ -1,0 +1,2 @@
+<?php $ref = $_SESSION['ref'] ?? ''; unset($_SESSION['ref']); ?>
+<section class="lost"><div class="wrap"><div class="code u-huge">Thank you</div><p>Your message has reached the Football Connection team, and we will reply by email.<?php if ($ref): ?> Your reference is <b><?= h($ref) ?></b>.<?php endif; ?></p><div class="cta-row"><a class="btn" href="/">Back to home</a><?php if (!current_user()): ?><a class="btn ghost" href="/join">Join free while you wait</a><?php endif; ?></div></div></section>

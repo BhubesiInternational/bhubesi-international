@@ -1,0 +1,7 @@
+<h1>Enquiries</h1><p class="lede">Website forms and requests for your desk. Reply from your own email; record what you did here.</p>
+<div class="tabs"><?php foreach (['new' => 'New', 'open' => 'Open', 'closed' => 'Closed', 'all' => 'All'] as $s => $l): ?><a href="?s=<?= $s ?>&amp;k=<?= h($k) ?>"<?= $st === $s ? ' aria-current="page"' : '' ?>><?= $l ?></a><?php endforeach; ?></div>
+<form class="search" method="get"><input type="hidden" name="s" value="<?= h($st) ?>"><select name="k"><option value="">All kinds</option><?php foreach ($kinds as $x): ?><option value="<?= h($x) ?>"<?= sel($x, $k) ?>><?= h(ENQUIRY_KINDS[$x][0]) ?></option><?php endforeach; ?></select><button class="btn ghost">Filter</button></form>
+<div class="card"><div class="table"><table><thead><tr><th>Ref</th><th>Received</th><th>Kind</th><th>From</th><th>Subject</th><th>Status</th></tr></thead><tbody>
+<?php foreach ($rows as $e): ?><tr><td><a href="/admin/enquiries/<?= (int)$e['id'] ?>">FC-E<?= str_pad((string)$e['id'], 5, '0', STR_PAD_LEFT) ?></a></td><td><?= h(when($e['created'])) ?></td><td><?= h(ENQUIRY_KINDS[$e['kind']][0] ?? $e['kind']) ?></td><td><?= h($e['name']) ?><?= $e['organisation'] ? '<br><small>' . h($e['organisation']) . '</small>' : '' ?></td><td><?= h(excerpt($e['topic'] ?: $e['message'], 80)) ?></td><td><?= badge($e['status']) ?></td></tr><?php endforeach; ?>
+<?php if (!$rows): ?><tr><td colspan="6">Nothing here.</td></tr><?php endif; ?>
+</tbody></table></div></div>

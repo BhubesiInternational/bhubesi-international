@@ -1,0 +1,11 @@
+# Uploaded media only: never run scripts from here.
+# (No "Options" line: some hosts forbid it in .htaccess and would answer 500 for every video.)
+<FilesMatch "\.(php\d?|phtml|phar|cgi|pl|py|sh|html?|svg|js)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4
+</IfModule>

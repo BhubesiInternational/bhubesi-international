@@ -1,0 +1,6 @@
+<div class="headrow"><div><h1>Legends</h1><p class="lede">Football Connection manages legend profiles on each legend’s behalf. The researched register was imported as hidden drafts. Publish each one only after the legend or family approves the text.</p></div><a class="btn" href="/admin/legends?new=1">Add a legend</a></div>
+<div class="tabs"><?php foreach (['' => 'All'] + ['draft' => 'Drafts', 'published' => 'Published', 'hidden' => 'Hidden'] as $k => $lab): ?><a href="?s=<?= h($k) ?>"<?= $st === $k ? ' aria-current="page"' : '' ?>><?= h($lab) ?></a><?php endforeach; ?></div>
+<div class="card"><div class="table"><table><thead><tr><th>Legend</th><th>Position</th><th>Years</th><th>Status</th><th>Approved by</th></tr></thead><tbody>
+<?php foreach ($rows as $l): ?><tr><td><a href="/admin/legends/<?= (int)$l['id'] ?>"><?= h($l['display_name']) ?></a><?= $l['nickname'] ? ' “' . h($l['nickname']) . '”' : '' ?></td><td><?= h($l['position']) ?></td><td><?= h($l['years_active']) ?></td><td><?= badge($l['status']) ?><?= $l['verified'] ? ' <em class="b ok">Verified</em>' : '' ?></td><td><?= h($l['approved_by_subject'] ?: '—') ?></td></tr><?php endforeach; ?>
+<?php if (!$rows): ?><tr><td colspan="5">None.</td></tr><?php endif; ?>
+</tbody></table></div></div>
