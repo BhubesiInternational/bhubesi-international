@@ -113,6 +113,13 @@
       <div class="bact"><a class="btn" href="/events">Read about the day</a><a class="btn ghost" href="/programmes">Our programmes</a></div>
     </div>
   </div></section>
+<section class="sect fb-home" id="updates"><div class="wrap">
+  <div class="sect-h"><div><p class="eyebrow">Live from Facebook</p><h2>What’s happening now</h2><p>Our latest news, photos and videos, as we post them.</p></div><a class="btn ghost" href="/updates">All updates</a></div>
+  <div class="updates-grid">
+    <div><?php partial('fb_page', ['height' => 620]); ?></div>
+    <div><?php if ($pins): ?><?php partial('pins', ['pins' => array_slice($pins, 0, 2)]); ?><?php else: ?><div class="box"><h3>Follow the page</h3><p class="muted">Branch news, legends, programmes and match-day moments. Follow Football Connection on Facebook so you never miss one.</p><a class="btn" href="<?= h(FACEBOOK_PAGE) ?>" target="_blank" rel="noopener">Follow on Facebook</a></div><?php endif; ?></div>
+  </div>
+</div></section>
 <section class="people"><div class="wrap">
   <div class="head"><p class="eyebrow">Go deeper</p><h2>Our heritage, our legends, our community</h2></div>
   <div class="explore">

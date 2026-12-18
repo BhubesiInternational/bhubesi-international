@@ -21,7 +21,10 @@ function my_dashboard(array $p): void {
   $prof = profile_of((int)$u['id'], 'member');
   $quotes = has_role($u, 'business') ? (int)val("SELECT COUNT(*) FROM quotes q JOIN listings l ON l.id = q.listing_id JOIN profiles pr ON pr.id = l.profile_id WHERE pr.user_id = ? AND q.status = 'new'", [$u['id']]) : 0;
   $joinReq = 0; foreach (exec_branch_ids($u) as $b) $joinReq += (int)val("SELECT COUNT(*) FROM roles WHERE branch_id = ? AND role = 'member' AND status = 'pending'", [$b]);
-  my_render('dashboard', compact('u', 'roles', 'approved', 'pending', 'branchIds', 'posts', 'prof', 'quotes', 'joinReq'), 'My space', 'Sawubona, <span>' . h(first_name($u['name']) ?: 'supporter') . '</span>', 'More than just a fan. Here is everything connected to your account, and only yours.');
+  $tracks = journeys_for($u);
+  $next = journey_next($tracks);
+  $welcome = getq('welcome') === '1';
+  my_render('dashboard', compact('u', 'roles', 'approved', 'pending', 'branchIds', 'posts', 'prof', 'quotes', 'joinReq', 'tracks', 'next', 'welcome'), 'My space', 'Sawubona, <span>' . h(first_name($u['name']) ?: 'supporter') . '</span>', 'More than just a fan. Here is everything connected to your account, and only yours.');
 }
 
 function my_profile(array $p): void {
@@ -114,6 +117,7 @@ function card_name(string $name): string { $parts = preg_split('/\s+/', trim($na
 function card_branches(int $uid): array { return all("SELECT b.name, b.slug, r.role FROM roles r JOIN branches b ON b.id = r.branch_id WHERE r.user_id = ? AND r.status = 'approved' AND r.role IN ('member','branch_exec') ORDER BY b.name", [$uid]); }
 function my_card(array $p): void {
   $u = current_user();
+  mark_seen($u, 'card');
   $branches = card_branches((int)$u['id']);
   $check = url('card/' . $u['member_code']);
   render('my/card', ['u' => $u, 'branches' => $branches, 'check' => $check, 'shown' => card_name($u['name']), 'h1' => 'Your membership <span>card</span>', 'lede' => 'Show it at branch meetings and events. Scanning the code confirms you are a member; it never shows your contact details.'], ['title' => 'Membership card', 'noindex' => true, 'theme' => 'my', 'scripts' => ['qrcode.js']]);
@@ -298,8 +302,9 @@ function my_partner(array $p): void {
   $u = current_user();
   if (!has_role($u, 'partner') && !is_staff($u)) { my_render('locked', ['to' => '/my/roles', 'label' => 'My roles'], 'Partner view', 'For <span>partners</span>', 'Request partner access under My roles.'); return; }
   $pr = one("SELECT * FROM profiles WHERE user_id = ? AND type = 'partner' ORDER BY id DESC LIMIT 1", [$u['id']]);
+  if ($pr) mark_seen($u, 'partner');
   $f = platform_figures();
-  $stats = ['Active members' => $f['members'], 'Verified branches' => $f['branches'], 'Branch memberships' => $f['memberships'], 'Supporter businesses' => $f['businesses'], 'Marketplace listings' => $f['listings'], 'Quote requests sent' => $f['quotes'], 'Branch events posted' => $f['events'], 'Opportunities posted' => $f['opps'], 'Members aged 35 or younger' => $f['youth']];
+  $stats =['Active members' => $f['members'], 'Verified branches' => $f['branches'], 'Branch memberships' => $f['memberships'], 'Supporter businesses' => $f['businesses'], 'Marketplace listings' => $f['listings'], 'Quote requests sent' => $f['quotes'], 'Branch events posted' => $f['events'], 'Opportunities posted' => $f['opps'], 'Members aged 35 or younger' => $f['youth']];
   $regions = all("SELECT b.region, COUNT(r.id) AS n FROM branches b LEFT JOIN roles r ON r.branch_id = b.id AND r.status = 'approved' AND r.role IN ('member','branch_exec') WHERE b.status = 'active' GROUP BY b.region ORDER BY n DESC");
   $opps = $pr ? all('SELECT * FROM opportunities WHERE profile_id = ? ORDER BY created DESC', [$pr['id']]) : [];
   log_event('partner.viewed_figures', $pr['display_name'] ?? 'staff');

@@ -6,7 +6,7 @@
 // Local development only (php -S): let the built-in server send real files itself, like .htaccess does live.
 if (PHP_SAPI === 'cli-server') {
   $f = __DIR__ . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-  if (preg_match('#^/(assets|media)/#', (string)parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)) && is_file($f) && !preg_match('/\.(php|html?|svg)$/i', $f)) return false;
+  if (preg_match('#^/(assets/|media/|manifest\.webmanifest$)#', (string)parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)) && is_file($f) && !preg_match('/\.(php|html?|svg)$/i', $f)) return false;
 }
 define('PUBLIC_DIR', __DIR__);
 $app = null;

@@ -82,3 +82,23 @@ function enquiry_problem(array $f, bool $needMessage = true): ?string {
   if (empty($f['consent'])) return 'Please agree that we may keep your details to reply to you.';
   return null;
 }
+
+/* ---------- Facebook updates: the Page timeline plus posts the team pins to a page ---------- */
+const PIN_PLACES = ['home' => 'Home page', 'updates' => 'Updates page', 'events' => 'Events page', 'programmes' => 'Programmes page', 'branch' => 'A branch page', 'legend' => 'A legend’s page'];
+
+/* Accepts a Facebook post, video, reel or photo address. Share links (facebook.com/share/…) only
+   redirect, and Facebook will not embed them, so the editor is asked for the post's own address. */
+function fb_post_problem(string $url): ?string {
+  if (!preg_match('#^https://(www\.|web\.|m\.)?facebook\.com/[^\s"<>]+$|^https://fb\.watch/[\w-]+/?$#i', $url)) return 'Paste a Facebook link that starts with https://www.facebook.com/…';
+  if (preg_match('#facebook\.com/share/#i', $url)) return 'That is a share link, which Facebook will not embed. Open it, then copy the address from the browser bar (it contains /posts/, /videos/, /reel/ or permalink).';
+  return null;
+}
+function fb_kind(string $url): string { return preg_match('#/videos?/|/reel/|/watch|fb\.watch#i', $url) ? 'video' : 'post'; }
+function fb_canonical(string $url): string { return (string)preg_replace('#^https://(web\.|m\.)?facebook\.com/#i', 'https://www.facebook.com/', $url); }
+function pins_for(string $place, ?int $target = null): array {
+  try {
+    return $target === null
+      ? all('SELECT * FROM pinned_posts WHERE placement = ? AND published = 1 ORDER BY sort, id DESC LIMIT 12', [$place])
+      : all('SELECT * FROM pinned_posts WHERE placement = ? AND target_id = ? AND published = 1 ORDER BY sort, id DESC LIMIT 12', [$place, $target]);
+  } catch (Throwable $e) { return []; }
+}

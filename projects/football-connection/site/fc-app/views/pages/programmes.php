@@ -25,6 +25,7 @@
 <button type="button" class="btn ghost sm" data-form="support-request" data-prefill="topic2=Youth development and skills">Enquire</button></article></div>
   <p class="fineprint">Need help now? In an emergency, call SAPS on 10111 or the GBV Command Centre on 0800 428 428.</p>
 </div></section>
+<?php if (!empty($pins)): ?><section class="sect"><div class="wrap"><div class="sect-h"><div><p class="eyebrow">From our Facebook page</p><h2>Latest</h2></div><a class="btn ghost" href="/updates">All updates</a></div><?php partial('pins', ['pins' => $pins]); ?></div></section><?php endif; ?>
 <section class="join-band" id="join"><div class="wrap">
   <div><h2>Be part of the platform from the start</h2><p>Accounts are open and free. Join now, and help shape what we build next together.</p></div>
   <div class="join-actions u-grid12"><a class="btn btn-white" href="/join">Join free</a><a class="btn ghost btn-outline-w" href="/partners#enquire">Partner with us</a></div>

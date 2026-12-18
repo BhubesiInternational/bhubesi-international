@@ -28,6 +28,7 @@
   <div class="grid2"><label>Choose a cover in /media/posters<select name="existing_poster"><option value="">—</option><?php foreach ($posters as $f): ?><option value="<?= h($f) ?>"<?= sel($f, $v['poster']) ?>><?= h(basename($f)) ?></option><?php endforeach; ?></select></label>
   <label>Or upload a cover<input type="file" name="poster" accept="image/jpeg,image/png,image/webp"></label></div>
 </fieldset>
+<label>Team note <small>Private. Why it is held back, what is missing.</small><textarea name="note" rows="2" maxlength="600"><?= h($v['note'] ?? '') ?></textarea></label>
 <label class="check mt12"><input type="checkbox" name="published" value="1"<?= chk((bool)$v['published']) ?>> Show in the gallery</label>
 <div class="row"><button class="btn">Save video</button></div>
 </form>

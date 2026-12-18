@@ -5,7 +5,7 @@
   <div class="vrow">
     <div class="vthumb"><?php if ($v['poster'] && media_exists($v['poster'])): ?><img src="<?= h(media_url($v['poster'])) ?>" alt="" loading="lazy"><?php endif; ?></div>
     <div class="vtext"><b><a href="/admin/videos/<?= (int)$v['id'] ?>"><?= h($v['title']) ?></a></b><br><small><?= h(implode(' · ', array_filter([$v['speaker'], $v['event'], $v['duration']]))) ?></small><br>
-      <em class="b <?= $v['state'] === 'ok' ? 'ok' : 'red' ?>"><?= h($v['why']) ?></em> <?= $v['published'] ? '' : '<em class="b">Hidden</em>' ?><?= $v['featured'] ? ' <em class="b ok">Opens first</em>' : '' ?></div>
+      <em class="b <?= $v['state'] === 'ok' ? 'ok' : 'red' ?>"><?= h($v['why']) ?></em> <?= $v['published'] ? '' : '<em class="b">Hidden</em>' ?><?= $v['featured'] ? ' <em class="b ok">Opens first</em>' : '' ?><?= !empty($v['note']) ? '<br><small class="red-t">' . h($v['note']) . '</small>' : '' ?></div>
     <div class="vact"><?= action_btn('up', '↑', ['id' => $v['id']]) ?><?= action_btn('down', '↓', ['id' => $v['id']]) ?><?= action_btn('toggle', $v['published'] ? 'Hide' : 'Publish', ['id' => $v['id']]) ?><?= $v['featured'] ? '' : action_btn('feature', 'Open first', ['id' => $v['id']]) ?></div>
   </div>
 <?php endforeach; ?>

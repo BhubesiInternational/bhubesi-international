@@ -28,5 +28,6 @@ function legends_show(array $p): void {
     return;
   }
   if ($public && empty($_SESSION['viewed'][$l['id']])) { q('UPDATE profiles SET views = views + 1 WHERE id = ?', [$l['id']]); $_SESSION['viewed'][$l['id']] = 1; }
-  render('legends/show', compact('l', 'public', 'me', 'err', 'f'), ['title' => $l['display_name'], 'theme' => 'legends', 'noindex' => !$public, 'desc' => $l['display_name'] . ($l['nickname'] ? ' “' . $l['nickname'] . '”' : '') . ': a legend profile on Football Connection.']);
+  $pins = $public ? pins_for('legend', (int)$l['id']) : [];
+  render('legends/show', compact('l', 'public', 'me', 'err', 'f', 'pins'), ['title' => $l['display_name'], 'theme' => 'legends', 'noindex' => !$public, 'desc' => $l['display_name'] . ($l['nickname'] ? ' “' . $l['nickname'] . '”' : '') . ': a legend profile on Football Connection.']);
 }

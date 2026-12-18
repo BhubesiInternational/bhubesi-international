@@ -51,6 +51,7 @@
           <li><b>Confirm your email</b><span>We send you a link.</span></li>
           <li><b>Choose your roles</b><span>Join a branch, list a business, or more.</span></li>
           <li><b>Carry your card</b><span>A digital membership card with a QR code.</span></li>
+          <li><b>Follow your journey map</b><span>My space shows your next step for every role you choose, and what is waiting on us.</span></li>
         </ol></div>
       <div class="box"><h3>Who sees what</h3><p class="muted">Your phone number, date of birth and email stay private. Branch executives see only your name and card number. Partners only ever see combined figures, never individuals.</p></div>
     </aside>

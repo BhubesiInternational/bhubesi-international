@@ -40,7 +40,8 @@ function auth_register(array $p): void {
       } else {
         $row = ['hash' => password_hash($pw, PASSWORD_DEFAULT), 'name' => $v['name'], 'dob' => $v['dob'], 'city' => $v['city'], 'club' => $v['club'], 'phone' => $v['phone'],
           'status' => 'unverified', 'is_minor' => $minor ? 1 : 0, 'guardian_name' => $minor ? $v['g_name'] : '', 'guardian_email' => $minor ? $v['g_email'] : '', 'guardian_phone' => $minor ? $v['g_phone'] : '',
-          'popia_consent_at' => now(), 'updates_opt_in' => empty($_POST['updates']) ? 0 : 1];
+          'popia_consent_at' => now(), 'updates_opt_in' => empty($_POST['updates']) ? 0 : 1,
+          'intent' => array_key_exists($v['intent'], ROLE_LABELS) ? $v['intent'] : 'supporter'];
         if ($existing) { update('users', (int)$existing['id'], $row); $id = (int)$existing['id']; }   // an unconfirmed sign-up is replaced, never duplicated
         else $id = insert('users', $row + ['email' => $v['email'], 'member_code' => new_member_code(), 'created' => now()]);
         ensure_supporter_role($id);
@@ -91,8 +92,9 @@ function auth_verify(array $p): void {
       sign_in(user_by_id((int)$u['id']));
       flash('Welcome to Football Connection. Your account is active.');
     }
-    $intent = $_SESSION['intent'] ?? 'supporter'; unset($_SESSION['intent']);
-    redirect($intent !== 'supporter' ? '/my/roles?want=' . urlencode($intent) : '/my');
+    // Everyone lands on their journey map first; it points to the role request when they chose one.
+    unset($_SESSION['intent']);
+    redirect('/my?welcome=1');
   }
 
   // Guardian consent. The token is scoped to this child (#u<id>), so one guardian with two children gets two separate links.

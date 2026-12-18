@@ -29,4 +29,5 @@
       <?php else: ?><p class="muted">Sign in to send the branch a message through the platform.</p><a class="btn ghost" href="/sign-in">Sign in</a><?php endif; ?></div>
   </aside>
 </div>
+<?php if (!empty($pins)): ?><div class="u-mt36"><p class="eyebrow">From our Facebook page</p><h2>In the news</h2><?php partial('pins', ['pins' => $pins]); ?></div><?php endif; ?>
 </div></section>

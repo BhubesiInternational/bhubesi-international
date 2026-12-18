@@ -1,4 +1,4 @@
-# Putting Football Connection v6.0 live (Afrihost cPanel)
+# Putting Football Connection v6.1 live (Afrihost cPanel)
 
 Plan about 60 to 90 minutes, at a quiet time. Each step says what to click. Nothing here needs a
 developer, but read it through once before you start.
@@ -93,6 +93,34 @@ it is not playing yet.
 YouTube or Facebook links also work, and save hosting space: open the video, choose **YouTube or
 Facebook link** and paste the address.
 
+### v6.1 additions to upload
+
+* `public_html/media/videos/` now ships with three clips (and their covers in `media/posters/`):
+  `gogo-dupa-100th-birthday.mp4` (plays in the gallery at once), `legends-unite-invitation.mp4`
+  (gallery only, because the 10 December event has passed), and `not-in-our-homes-gbvf.mp4`, which is
+  **held hidden on purpose**: it still shows the old "The African Football Connection" logo and end card.
+  Management → Videos shows the red team note. Re-export it with the FC logo, upload it under the same
+  name, then tick Published.
+* The upgrade runs two small database steps automatically on the first visit (pinned posts, journey map).
+  Nothing to do by hand.
+
+## 7b. Facebook updates (5 minutes, then ongoing)
+
+The **Updates** page and the home page show the live Football Connection Facebook timeline
+(facebook.com/profile.php?id=61596085895098). It loads only when someone scrolls to it, to save mobile data,
+and a "Open on Facebook" link stays underneath in case Facebook is blocked or slow.
+
+To put a specific post on the site (a speech, an event recap, a branch story):
+
+1. Open the post on Facebook in a browser, click its date or time so the post opens on its own, and copy the
+   address from the browser bar. **Share links (`facebook.com/share/...`) do not work**: Facebook refuses to
+   embed them, and the form will say so.
+2. Management → **Updates** → paste the link, add a short title and choose where it shows: Updates page,
+   home page, Events, Programmes, a branch page or a published legend's page.
+3. Use "To top" to change the order and "Hide" to take it down. Videos and reels are detected from the link.
+
+For a Facebook video that belongs in the gallery, use Management → Videos → **YouTube or Facebook link** instead.
+
 ## 8. Check it (10 minutes)
 
 Visit each address and confirm it works:
@@ -105,6 +133,9 @@ Visit each address and confirm it works:
 | `/join` → register with a test email | A confirmation email arrives |
 | `/contact` → send a message | Shown in Management → Enquiries, and emailed to info@ |
 | `/gallery` on a phone | A video plays |
+| `/updates` | The Facebook timeline loads (or the "Open on Facebook" link if Facebook is blocked) |
+| A phone, any page | The bottom bar shows Home · Branches · Market · Updates · My space (Join when signed out) |
+| Sign up and confirm the email | You land on My space with your journey map and a "next step" button |
 
 ## 9. After launch
 

@@ -62,7 +62,7 @@ function admin_video_form(?array $v): void {
         q('DELETE FROM videos WHERE id = ?', [$v['id']]); log_event('video.deleted', $v['title']); flash('Video deleted.'); redirect('/admin/videos');
       }
       $title = post('title', 140); if ($title === '') throw new RuntimeException('Give the video a title.');
-      $row = ['title' => $title, 'speaker' => post('speaker', 160), 'role' => post('role', 200), 'place' => post('place', 140), 'duration' => post('duration', 10), 'description' => post('description', 900), 'updated' => now()];
+      $row = ['title' => $title, 'speaker' => post('speaker', 160), 'role' => post('role', 200), 'place' => post('place', 140), 'duration' => post('duration', 10), 'description' => post('description', 900), 'note' => post('note', 600), 'updated' => now()];
       $row['event'] = post('event_new', 40) ?: post('event', 40);
       $d = post('date', 10); $row['date'] = valid_date($d) ? $d : '';
       $row['published'] = empty($_POST['published']) ? 0 : 1;
@@ -89,7 +89,7 @@ function admin_video_form(?array $v): void {
       redirect('/admin/videos/' . $v['id']);
     } catch (RuntimeException $e) { $err = $e->getMessage(); }
   }
-  $v = $v ?: ['id' => 0, 'slug' => '', 'title' => '', 'speaker' => '', 'role' => '', 'event' => '', 'place' => '', 'date' => '', 'duration' => '', 'description' => '', 'source' => 'file', 'file' => '', 'url' => '', 'poster' => '', 'published' => 1];
+  $v = $v ?: ['id' => 0, 'slug' => '', 'title' => '', 'speaker' => '', 'role' => '', 'event' => '', 'place' => '', 'date' => '', 'duration' => '', 'description' => '', 'source' => 'file', 'file' => '', 'url' => '', 'poster' => '', 'published' => 1, 'note' => ''];
   $state = $v['id'] ? video_state($v) : null;
   $files = media_files('videos', ['mp4']); $posters = media_files('posters', ['jpg', 'jpeg', 'png', 'webp']);
   $events = array_values(array_unique(array_merge(VIDEO_EVENTS, array_column(all("SELECT DISTINCT event FROM videos WHERE event <> ''"), 'event'))));

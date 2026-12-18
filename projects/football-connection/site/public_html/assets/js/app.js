@@ -108,6 +108,35 @@
     }
   });
 
+
+  /* ---------- journey map: fill the progress bar ---------- */
+  document.querySelectorAll(".journey-meter em[data-pct]").forEach(el => requestAnimationFrame(() => { el.style.width = Math.min(100, +el.dataset.pct || 0) + "%"; }));
+
+  /* ---------- Facebook: the live Page timeline and pinned posts ----------
+     Loaded only when scrolled into view (saves mobile data), sized to the screen. The link inside
+     each box stays as a fallback when Facebook is blocked or slow. */
+  const fbFrame = (src, w, h, title) => { const f = document.createElement("iframe"); f.src = src; f.width = w; f.height = h; f.title = title; f.loading = "lazy";
+    f.setAttribute("allow", "encrypted-media; picture-in-picture; web-share; clipboard-write"); f.setAttribute("allowfullscreen", ""); f.className = "fb-frame"; return f; };
+  const fbLoad = el => {
+    if (el.dataset.loaded) return; el.dataset.loaded = "1";
+    const w = Math.max(180, Math.min(500, Math.floor(el.clientWidth || 340)));
+    let f;
+    if (el.dataset.fbPage) {
+      const h = Math.min(+el.dataset.height || 640, Math.max(480, Math.round(innerHeight * .85)));
+      f = fbFrame(`https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(el.dataset.fbPage)}&tabs=timeline&width=${w}&height=${h}&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false`, w, h, "Football Connection on Facebook");
+    } else {
+      const u = el.dataset.fbPost, video = el.dataset.kind === "video", reel = /\/reel\//i.test(u);
+      const h = video ? (reel ? Math.min(640, Math.round(w * 16 / 9)) : Math.round(w * 9 / 16)) : Math.round(Math.min(720, w * 1.35));
+      f = fbFrame(`https://www.facebook.com/plugins/${video ? "video" : "post"}.php?href=${encodeURIComponent(u)}&show_text=${video ? "false" : "true"}&width=${w}`, w, h, "Facebook post");
+    }
+    el.classList.add("fb-on"); el.insertBefore(f, el.querySelector(".fb-fallback"));
+  };
+  const fbEls = document.querySelectorAll("[data-fb-page],[data-fb-post]");
+  if (fbEls.length) {
+    if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fbLoad(e.target); io.unobserve(e.target); } }), { rootMargin: "300px" }); fbEls.forEach(el => io.observe(el)); }
+    else fbEls.forEach(fbLoad);
+  }
+
   /* ---------- registration: guardian details only for ages 13 to 17 ---------- */
   const dob = $("#dob"), g = $("#guardian");
   if (dob && g) {

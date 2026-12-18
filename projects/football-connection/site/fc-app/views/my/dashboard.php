@@ -1,5 +1,6 @@
 <?php require __DIR__ . '/_hero.php'; ?>
 <div class="pbody"><div class="wrap">
+<?php partial('journey', ['tracks' => $tracks, 'next' => $next, 'welcome' => $welcome]); ?>
 <div class="stats">
   <div class="stat"><b><?= count($approved) ?></b><span>Active roles</span></div>
   <div class="stat"><b><?= count($branchIds) ?></b><span>Branches</span></div>
@@ -30,7 +31,7 @@
   <p><?= nl2br(h(excerpt($p['body'], 280))) ?></p><a href="/branches/<?= h($p['slug']) ?>">Open branch page</a></article>
 <?php endforeach; ?></div><?php endif; ?>
 
-<div class="section-h"><h2>Next steps</h2></div>
+<div class="section-h"><h2>More to explore</h2></div>
 <div class="pgrid">
   <a class="pcard link" href="/my/card"><h3>Your membership card</h3><p class="muted">A digital card with a QR code that branches can scan.</p></a>
   <?php if (!$u['is_minor']): ?><a class="pcard link" href="/my/profile"><h3><?= $prof && $prof['status'] === 'published' ? 'Update your public profile' : 'Create your public profile' ?></h3><p class="muted">Optional. You choose what other supporters can see.</p></a><?php endif; ?>

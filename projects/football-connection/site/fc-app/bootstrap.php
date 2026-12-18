@@ -14,6 +14,7 @@ require __DIR__ . '/lib/auth.php';
 require __DIR__ . '/lib/http.php';
 require __DIR__ . '/lib/domain.php';
 require __DIR__ . '/lib/admin.php';
+require __DIR__ . '/lib/journey.php';
 foreach ([STORAGE_DIR, STORAGE_DIR . '/logs', PRIVATE_DIR] as $d) if (!is_dir($d)) @mkdir($d, 0750, true);
 foreach (['videos', 'posters', 'avatars', 'memorial'] as $d) if (!is_dir(MEDIA_DIR . '/' . $d)) @mkdir(MEDIA_DIR . '/' . $d, 0755, true);
 

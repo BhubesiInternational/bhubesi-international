@@ -32,6 +32,7 @@
   <div class="u-mt14"><button type="button" class="btn" data-form="event-submit">Propose an event</button></div></div>
   <figure class="figure"><img src="/assets/img/march-briefing.jpg" alt="Branch marshals at a pre-march briefing" loading="lazy"></figure>
 </div></section>
+<?php if (!empty($pins)): ?><section class="sect"><div class="wrap"><div class="sect-h"><div><p class="eyebrow">From our Facebook page</p><h2>Latest</h2></div><a class="btn ghost" href="/updates">All updates</a></div><?php partial('pins', ['pins' => $pins]); ?></div></section><?php endif; ?>
 <section class="join-band" id="join"><div class="wrap">
   <div><h2>Be part of the platform from the start</h2><p>Accounts are open and free. Join now, and help shape what we build next together.</p></div>
   <div class="join-actions u-grid12"><a class="btn btn-white" href="/join">Join free</a><a class="btn ghost btn-outline-w" href="/partners#enquire">Partner with us</a></div>

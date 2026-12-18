@@ -8,6 +8,9 @@ const SITE_NAME   = 'Football Connection';
 const SITE_URL    = 'https://footballconnection.org';     // no trailing slash
 const MAIL_FROM   = 'no-reply@footballconnection.org';
 
+/* The official Facebook Page. Its timeline is shown on the home and Updates pages. */
+const FACEBOOK_PAGE = 'https://www.facebook.com/profile.php?id=61596085895098';
+
 /* POPIA Information Officers (shown on the privacy and data pages) */
 const INFO_OFFICERS = 'Princess Ndobe and Sibusiso Ethan Ntuli';
 const PRIVACY_EMAIL = 'info@footballconnection.org';

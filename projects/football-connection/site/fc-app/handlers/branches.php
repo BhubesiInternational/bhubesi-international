@@ -78,5 +78,6 @@ function branches_show(array $p): void {
   $posts = all('SELECT * FROM branch_posts WHERE branch_id = ? ' . ($isMember ? '' : 'AND members_only = 0 ') . "ORDER BY CASE WHEN kind = 'event' AND event_date >= ? THEN 0 ELSE 1 END, event_date, created DESC LIMIT 20", [$bid, today()]);
   $n = (int)val("SELECT COUNT(*) FROM roles WHERE branch_id = ? AND role IN ('member','branch_exec') AND status = 'approved'", [$bid]);
   $hasExec = (bool)branch_exec_emails($bid);
-  render('branches/show', compact('b', 'u', 'isExec', 'isMember', 'pending', 'posts', 'n', 'err', 'hasExec'), branch_opts(['title' => $b['name'], 'desc' => $b['name'] . ' supporters branch' . ($b['city'] ? ' in ' . $b['city'] : '') . '. ' . excerpt($b['about'], 120)]));
+  $pins = pins_for('branch', (int)$b['id']);
+  render('branches/show', compact('b', 'u', 'isExec', 'isMember', 'pending', 'posts', 'n', 'err', 'hasExec', 'pins'), branch_opts(['title' => $b['name'], 'desc' => $b['name'] . ' supporters branch' . ($b['city'] ? ' in ' . $b['city'] : '') . '. ' . excerpt($b['about'], 120)]));
 }

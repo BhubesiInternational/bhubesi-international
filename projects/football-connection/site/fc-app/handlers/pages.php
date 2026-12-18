@@ -16,14 +16,20 @@ const STORY_PAGES = [
 
 function story(string $view, array $data = []): void {
   [$title, $desc] = STORY_PAGES[$view];
+  if (in_array($view, ['events', 'programmes'], true)) $data['pins'] = pins_for($view);
   render('pages/' . $view, $data, ['title' => $title, 'desc' => $desc, 'scripts' => $view === 'anoda' ? [] : []]);
 }
 function pages_home(array $p): void {
   $figures = platform_figures();
   $videos = array_slice(playable_videos(), 0, 3);
-  render('pages/home', compact('figures', 'videos'), ['title' => SITE_NAME, 'desc' => 'Football Connection is a purpose-driven supporter empowerment platform: supporters, branches, businesses, legends and partners, connected. More than just a fan.', 'scripts' => ['africa.js']]);
+  $pins = pins_for('home');
+  render('pages/home', compact('figures', 'videos', 'pins'), ['title' => SITE_NAME, 'desc' => 'Football Connection is a purpose-driven supporter empowerment platform: supporters, branches, businesses, legends and partners, connected. More than just a fan.', 'scripts' => ['africa.js']]);
 }
 function pages_platform(array $p): void { story('platform'); }
+function pages_updates(array $p): void {
+  if ($u = current_user()) mark_seen($u, 'updates');
+  render('pages/updates', ['pins' => pins_for('updates')], ['title' => 'Updates', 'desc' => 'The latest news, photos and videos from Football Connection, live from our Facebook page.']);
+}
 function pages_supporters(array $p): void { story('supporters'); }
 function pages_heritage(array $p): void { story('heritage'); }
 function pages_programmes(array $p): void { story('programmes'); }
@@ -62,7 +68,7 @@ function pages_contact(array $p): void {
 }
 
 function pages_sitemap(array $p): void {
-  $urls = ['/', '/platform', '/supporters', '/branches', '/marketplace', '/legends', '/partners', '/memorial', '/heritage', '/programmes', '/events', '/initiatives/anoda-mirakle', '/gallery', '/opportunities', '/directory', '/contact', '/privacy', '/join'];
+  $urls = ['/', '/updates', '/platform', '/supporters', '/branches', '/marketplace', '/legends', '/partners', '/memorial', '/heritage', '/programmes', '/events', '/initiatives/anoda-mirakle', '/gallery', '/opportunities', '/directory', '/contact', '/privacy', '/join'];
   foreach (all("SELECT slug FROM branches WHERE status = 'active'") as $r) $urls[] = '/branches/' . $r['slug'];
   foreach (all("SELECT slug, type FROM profiles WHERE status = 'published' AND type IN ('business','legend')") as $r) $urls[] = ($r['type'] === 'business' ? '/marketplace/' : '/legends/') . $r['slug'];
   foreach (all("SELECT slug FROM memorials WHERE status = 'approved'") as $r) $urls[] = '/memorial/' . $r['slug'];

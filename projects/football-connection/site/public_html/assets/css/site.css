@@ -1266,3 +1266,46 @@ body.t-memorial{--accent:#2a2626;background:#F4F2F0}
 .listing-ph{display:grid;place-items:center;aspect-ratio:4/3;background:#1d1a1a;color:#8C8582;font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;border-radius:10px}
 .candles .flame{flex:none}
 .msg p{margin:6px 0}
+
+/* v6.1 · Facebook updates */
+.updates-grid{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:28px;align-items:start}
+.fb-feed,.pin{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;margin:0}
+.fb-frame{border:0;max-width:100%;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(20,18,18,.10)}
+.fb-fallback{display:flex;align-items:center;gap:12px;width:100%;max-width:500px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--chalk);text-decoration:none}
+.fb-fallback svg{width:28px;height:28px;fill:#1877F2;flex:none}
+.fb-fallback span{display:flex;flex-direction:column}.fb-fallback small{color:var(--silver)}
+.fb-on .fb-fallback{padding:8px 12px;border:0;background:transparent;justify-content:center}
+.fb-on .fb-fallback svg{width:18px;height:18px}.fb-on .fb-fallback small{display:none}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;align-items:start}
+.pin figcaption{font-family:var(--display);letter-spacing:.04em;text-transform:uppercase;font-size:.95rem;align-self:flex-start}
+@media (max-width:900px){.updates-grid{grid-template-columns:1fr}}
+
+/* v6.1 · simple navigation: five main links, a "More" drop-down, and a phone tab bar */
+.nav .more { position: relative; }
+.nav .more summary { list-style: none; cursor: pointer; font-family: var(--display); text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; color: var(--silver); padding: 8px 10px; border-radius: 4px; }
+.nav .more summary::-webkit-details-marker { display: none; }
+.nav .more summary::after { content: " ▾"; }
+.nav .more[open] summary, .nav .more summary:hover { color: var(--chalk); background: var(--tunnel); }
+.nav .more:has([aria-current="page"]) summary { color: var(--chalk); box-shadow: inset 0 -2px 0 var(--red); }
+.more-panel { position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; display: flex; flex-direction: column; padding: 8px; background: var(--stand); border: 1px solid var(--line); border-top: 2px solid var(--red); border-radius: 0 0 8px 8px; box-shadow: 0 16px 36px rgba(20,18,18,.16); }
+.more-panel a { padding: 10px 12px !important; }
+.tabbar { display: none; }
+@media (max-width: 1000px) {
+  .nav nav { max-height: calc(100dvh - 68px); overflow-y: auto; }
+  .nav .more summary { display: none; }
+  .more-panel { position: static; min-width: 0; padding: 6px 0 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; margin-top: 6px; }
+}
+@media (max-width: 760px) {
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(20,18,18,.97); backdrop-filter: blur(8px); border-top: 2px solid var(--red); padding: 4px max(4px, env(safe-area-inset-right, 0px)) max(4px, env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px)); }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 54px; color: #B9B4B1; text-decoration: none; font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; font-size: .66rem; border-radius: 8px; }
+  .tabbar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar a[aria-current="page"] { color: #fff; }
+  .tabbar a[aria-current="page"] svg { stroke: var(--gold); }
+  .tabbar a.tab-join { color: #fff; background: var(--red); margin: 4px; }
+  body { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+  .top-btn { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+}
+@media print { .tabbar, .top-btn { display: none !important; } }
+@media (min-width:1001px){.nav nav{flex-wrap:nowrap;align-items:center}.nav .more{display:inline-block}}
+.nav nav details.more{margin:0;padding:0;border:0;background:none}
+@media (max-width:1000px){.nav nav details.more{display:block}}

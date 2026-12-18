@@ -19,9 +19,9 @@ $canon = $page['canonical'] ?? (SITE_URL . (path() === '/' ? '/' : path()));
 <meta name="csrf" content="<?= h(csrf()) ?>">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Football Connection">
 <meta property="og:title" content="<?= h($page['title']) ?>"><meta property="og:description" content="<?= h($page['desc']) ?>">
-<meta property="og:url" content="<?= h($canon) ?>"><meta property="og:image" content="<?= h(SITE_URL) ?>/assets/img/og.jpg">
+<meta property="og:url" content="<?= h($canon) ?>"><meta property="og:image" content="<?= h(SITE_URL) ?>/assets/img/og.jpg?v=6"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Football Connection: the supporter network, connected">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png"><link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png"><link rel="apple-touch-icon" href="/assets/img/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&amp;family=Poppins:wght@300;400;500;600&amp;display=swap">
 <link rel="stylesheet" href="<?= asset('css/site.css') ?>">
@@ -39,14 +39,24 @@ $canon = $page['canonical'] ?? (SITE_URL . (path() === '/' ? '/' : path()));
   <div class="wrap">
     <a href="/" aria-label="Football Connection home"><img src="/assets/img/logo.png" alt="Football Connection" width="66" height="46"></a>
     <nav id="menu" aria-label="Main">
-      <a href="/platform"<?= cur('/platform') ?>>The platform</a>
       <a href="/branches"<?= cur('/branches') ?>>Branches</a>
       <a href="/marketplace"<?= cur('/marketplace') ?>>Marketplace</a>
+      <a href="/updates"<?= cur('/updates') ?>>Updates</a>
       <a href="/legends"<?= cur('/legends') ?>>Legends</a>
-      <a href="/partners"<?= cur('/partners') ?>>Partners</a>
-      <a href="/heritage"<?= cur('/heritage') ?>>Heritage</a>
-      <a href="/gallery"<?= cur('/gallery') ?>>Gallery</a>
       <a href="/memorial"<?= cur('/memorial') ?>>Memorial</a>
+      <details class="more" id="navMore">
+        <summary>More</summary>
+        <div class="more-panel">
+          <a href="/platform"<?= cur('/platform') ?>>How it works</a>
+          <a href="/partners"<?= cur('/partners') ?>>Partners</a>
+          <a href="/gallery"<?= cur('/gallery') ?>>Video gallery</a>
+          <a href="/events"<?= cur('/events') ?>>Events</a>
+          <a href="/programmes"<?= cur('/programmes') ?>>Programmes</a>
+          <a href="/opportunities"<?= cur('/opportunities') ?>>Opportunities</a>
+          <a href="/heritage"<?= cur('/heritage') ?>>Heritage</a>
+          <a href="/contact"<?= cur('/contact') ?>>Contact</a>
+        </div>
+      </details>
       <?php if ($u): ?><a class="only-mobile" href="/my">My space</a><?php else: ?><a class="only-mobile" href="/sign-in">Sign in</a><?php endif; ?>
     </nav>
     <div class="nav-acts">
@@ -73,11 +83,26 @@ $canon = $page['canonical'] ?? (SITE_URL . (path() === '/' ? '/' : path()));
         <p><a class="social-link" href="https://www.facebook.com/profile.php?id=61596085895098" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4V14h2.8v8h3.3z"/></svg> Football Connection on Facebook</a></p></div>
       <div><h4>Who we serve</h4><ul><li><a href="/supporters">Supporters</a></li><li><a href="/branches">Branches</a></li><li><a href="/marketplace">Supporter businesses</a></li><li><a href="/legends">Legends</a></li><li><a href="/partners">Partners</a></li></ul></div>
       <div><h4>Take part</h4><ul><li><a href="/join">Join free</a></li><li><a href="/branches#directory">Find your branch</a></li><li><a href="/marketplace">Marketplace</a></li><li><a href="/opportunities">Opportunities</a></li><li><a href="/directory">Member directory</a></li><li><a href="/memorial">Memorial</a></li></ul></div>
-      <div><h4>Explore</h4><ul><li><a href="/platform">How it works</a></li><li><a href="/heritage">Heritage archive</a></li><li><a href="/programmes">Community programmes</a></li><li><a href="/events">Events and initiatives</a></li><li><a href="/gallery">Video gallery</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy notice</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="/updates">Latest updates</a></li><li><a href="/platform">How it works</a></li><li><a href="/heritage">Heritage archive</a></li><li><a href="/programmes">Community programmes</a></li><li><a href="/events">Events and initiatives</a></li><li><a href="/gallery">Video gallery</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy notice</a></li></ul></div>
     </div>
     <div class="base"><span>© <?= date('Y') ?> Football Connection, an initiative of A Free Can Foundation (in formation). Independent and not affiliated with any club, league or federation.</span><span>Made in Soweto · <?= $u ? '<form method="post" action="/sign-out" class="inline">' . csrf_field() . '<button class="linkbtn">Sign out</button></form>' : '<a href="/sign-in">Sign in</a>' ?></span></div>
   </div>
 </footer>
+<?php
+/* Phone bottom bar: the five places people use most, always one thumb away. */
+$tabs = [
+  ['/', 'Home', 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],
+  ['/branches', 'Branches', 'M12 2a6 6 0 0 0-6 6c0 4.5 6 12 6 12s6-7.5 6-12a6 6 0 0 0-6-6zm0 8.5A2.5 2.5 0 1 1 12 5.5a2.5 2.5 0 0 1 0 5z'],
+  ['/marketplace', 'Market', 'M4 7h16l-1.2 12.1a1 1 0 0 1-1 .9H6.2a1 1 0 0 1-1-.9zM9 7a3 3 0 0 1 6 0'],
+  ['/updates', 'Updates', 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5'],
+  $u ? ['/my', 'My space', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0'] : ['/join', 'Join', 'M12 5v14M5 12h14'],
+];
+?>
+<nav class="tabbar" aria-label="Quick links">
+<?php foreach ($tabs as [$href, $label, $d]): $on = $href === '/' ? path() === '/' : (path() === $href || str_starts_with(path(), $href . '/')); ?>
+  <a href="<?= h($href) ?>"<?= $on ? ' aria-current="page"' : '' ?><?= $href === '/join' ? ' class="tab-join"' : '' ?>><svg viewBox="0 0 24 24" aria-hidden="true"><path d="<?= $d ?>"/></svg><span><?= h($label) ?></span></a>
+<?php endforeach; ?>
+</nav>
 <button class="top-btn" type="button" aria-label="Back to top">↑</button>
 <script src="<?= asset('js/main.js') ?>" defer></script>
 <script src="<?= asset('js/app.js') ?>" defer></script>

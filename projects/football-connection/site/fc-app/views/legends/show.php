@@ -31,4 +31,5 @@
     </form>
   </aside>
 </div>
+<?php if (!empty($pins)): ?><div class="u-mt36"><p class="eyebrow">From our Facebook page</p><h2>In the news</h2><?php partial('pins', ['pins' => $pins]); ?></div><?php endif; ?>
 </div></section>

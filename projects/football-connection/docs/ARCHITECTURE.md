@@ -1,4 +1,4 @@
-# Football Connection v6.0 · Architecture
+# Football Connection v6.1 · Architecture
 
 ## Decisions and why
 
@@ -41,6 +41,7 @@ enquiries. `admin.php` holds the management helpers.
 | Partners | `/partners` | Clean white | The case for partnering, live combined figures (below 5 shown as "fewer than 5"), enquiry form to the owner. |
 | Memorial | `/memorial`, `/memorial/{slug}` | Quiet: dark heading, gold accents, no adverts, no notice banner | Committee-approved tributes, candles, moderated messages, family requests, the 11 April minute of silence. |
 | Gallery | `/gallery` | Brand | Only videos that can actually play are shown. |
+| Updates | `/updates` | Brand | The live Facebook timeline plus posts the team pins. |
 | My space | `/my/...` | Member | Each person sees only their own information and the tools their approved roles allow. |
 | Management | `/admin/...` | Plain tools | The team, each limited to its role. |
 
@@ -82,3 +83,22 @@ database is upgraded in place and its data is kept. The first install seeds:
 * the 46 researched legend records, as hidden drafts;
 * the eight gallery videos;
 * the default badges.
+
+## v6.1: navigation, Facebook updates and the journey map
+
+**Navigation.** Five main links (Branches, Marketplace, Updates, Legends, Memorial) and a "More" menu for the
+rest. On phones (760px and under) a fixed bottom bar gives Home · Branches · Market · Updates · My space
+(Join for visitors), clear of the iPhone home indicator. The bottom bar is plain links, so it works without JavaScript.
+
+**Facebook.** No Facebook SDK and no tracking script: the timeline and pinned posts are Facebook's own iframe
+plugins, created by `assets/js/app.js` only when scrolled into view and sized to the screen (180–500px wide).
+The CSP allows only those frames. Pinned posts live in `pinned_posts` (placement + optional branch or legend id),
+managed at `/admin/updates` by editors. `fb_post_problem()` rejects share links and non-Facebook addresses;
+`fb_canonical()` rewrites web./m. links to www.
+
+**Journey map.** `lib/journey.php` builds each member's road from live data (roles, profiles, listings, quotes,
+branch posts) rather than a stored checklist, so it cannot drift out of date. Each step is *done*, *now* (the one
+next action), *waiting* (with our team or a branch) or *next*. Tracks: Supporter for everyone, plus Branch
+executive, Business, Partner and Legend when the person has requested that role or chose it at sign-up
+(`users.intent`). The only stored milestones are in `users.seen` (opened the card, read Updates, opened the
+partner view). After confirming their email, everyone lands on `/my?welcome=1`.

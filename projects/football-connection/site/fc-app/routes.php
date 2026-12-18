@@ -43,6 +43,7 @@ return [
   ['GET|POST', '/memorial/{slug}', 'memorial.show'],
 
   // ---- Community ----
+  ['GET', '/updates', 'pages.updates'],
   ['GET', '/opportunities', 'people.opportunities'],
   ['GET', '/directory', 'people.directory'],
   ['GET|POST', '/people/{slug}', 'people.show'],
@@ -96,6 +97,7 @@ return [
   ['GET|POST', '/admin/videos', 'admin/videos.index', 'staff:editor'],
   ['GET|POST', '/admin/videos/{id}', 'admin/videos.show', 'staff:editor'],
   ['GET|POST', '/admin/notice', 'admin/notice.index', 'staff:editor'],
+  ['GET|POST', '/admin/updates', 'admin/updates.index', 'staff:editor'],
   ['GET|POST', '/admin/team', 'admin/team.index', 'owner'],
   ['GET', '/admin/activity', 'admin/activity.index', 'owner'],
 ];

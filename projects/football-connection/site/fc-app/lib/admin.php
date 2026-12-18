@@ -16,6 +16,7 @@ const ADMIN_PAGES = [
   '/admin/rights'     => ['Rights', ['moderator']],
   '/admin/badges'     => ['Badges', ['moderator']],
   '/admin/videos'     => ['Videos', ['editor']],
+  '/admin/updates'    => ['Updates', ['editor']],
   '/admin/notice'     => ['Notice', ['editor']],
   '/admin/team'       => ['Team', []],
   '/admin/activity'   => ['Activity', []],

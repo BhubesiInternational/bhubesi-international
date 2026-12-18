@@ -57,6 +57,14 @@ const LABEL = { all: "All", tiktok: "TikTok", x: "X", facebook: "Facebook", yout
   const menu = $("#menu"), mb = $("#menuBtn"); if (!menu || !mb) return;
   mb.onclick = () => { const o = menu.classList.toggle("open"); mb.setAttribute("aria-expanded", o); };
   $$("a", menu).forEach(a => a.addEventListener("click", () => { menu.classList.remove("open"); mb.setAttribute("aria-expanded", false); }));
+  /* "More": a drop-down on desktop; inside the phone menu its links are simply listed. */
+  const more = $("#navMore");
+  if (more) {
+    const phone = matchMedia("(max-width: 1000px)"), sync = () => { more.open = phone.matches; };
+    sync(); phone.addEventListener("change", sync);
+    document.addEventListener("click", e => { if (!phone.matches && more.open && !more.contains(e.target)) more.open = false; });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !phone.matches) more.open = false; });
+  }
   const top = $(".top-btn");
   if (top) { addEventListener("scroll", () => top.classList.toggle("show", scrollY > 900), { passive: true }); top.onclick = () => scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }); }
 })();

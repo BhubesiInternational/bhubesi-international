@@ -34,7 +34,7 @@ function send_security_headers(): void {
   header('X-Content-Type-Options: nosniff');
   header('Referrer-Policy: strict-origin-when-cross-origin');
   header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
-  header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com https://www.tiktok.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
+  header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.facebook.com https://web.facebook.com https://m.facebook.com https://www.tiktok.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
   if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') header('Strict-Transport-Security: max-age=31536000');
 }
 

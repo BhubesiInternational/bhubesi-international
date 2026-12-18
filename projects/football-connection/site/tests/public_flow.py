@@ -27,7 +27,14 @@ check('verification mail sent', bool(m))
 link = m[-1].replace('http://localhost', '').split('footballconnection.org')[-1] if m else ''
 link = re.sub(r'^https?://[^/]+', '', m[-1]) if m else ''
 s, h, t = req(a, link); check('verify link works', s in (200, 303), (s, t[:300]))
+check('verify lands on the journey map', h.get('Location', '').endswith('/my?welcome=1'), h.get('Location'))
 s, h, t = req(a, '/my'); check('/my after verify', s == 200, (s, h.get('Location')))
+check('journey map shown', 'Your journey map' in t and 'Open your membership card' in t and 'aria-current="step"' in t, t[:200])
+check('journey: email step done', bool(re.search(r'st-done[^>]*>\s*<span class="dot"[^>]*>✓</span>\s*<div><b>Confirm your email', t)))
+s, h, t = req(a, '/my/card'); s, h, t = req(a, '/updates'); check('updates page', s == 200 and 'data-fb-page=' in t, s)
+s, h, t = req(a, '/my'); check('journey: card and updates marked done', bool(re.search(r'st-done[^>]*>\s*<span class="dot"[^>]*>✓</span>\s*<div><b>Open your membership card', t)) and bool(re.search(r'st-done[^>]*>\s*<span class="dot"[^>]*>✓</span>\s*<div><b>Follow the latest updates', t)))
+check('journey next step is branch', 'Join your branch</b>' in t and re.search(r'journey-next[^>]+href="/my/roles#join-branch"', t) is not None, re.findall(r'journey-next[^>]+', t))
+check('bottom tab bar present', 'class="tabbar"' in t and 'href="/updates"' in t)
 # memorial candle without words: approved at once
 s, h, t = req(a, '/memorial/ellis-park-2001'); tok = csrf(t)
 s, h, t = req(a, '/memorial/ellis-park-2001', {'csrf': tok, 'act': 'candle', 'message': ''}); check('member candle', s == 303, (s, t[:400]))

@@ -20,7 +20,7 @@ AddDefaultCharset UTF-8
   # Real files (assets, media) are served directly; everything else goes to index.php
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^(assets|media)/ - [L]
-  RewriteRule ^(robots\.txt|favicon\.ico)$ - [L]
+  RewriteRule ^(robots\.txt|favicon\.ico|manifest\.webmanifest)$ - [L]
   RewriteRule ^ index.php [L,QSA]
 </IfModule>
 
@@ -42,4 +42,7 @@ AddDefaultCharset UTF-8
 <IfModule mod_mime.c>
   AddType video/mp4 .mp4
   AddType image/webp .webp
+</IfModule>
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
 </IfModule>
